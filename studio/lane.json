@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "role": "B",
+  "branch": "engineering-lab",
+  "tasks": {
+    "HUD-TEST-PREP-001": {
+      "role": "B",
+      "status": "READY",
+      "lease": null,
+      "depends_on": [],
+      "exclusive": [
+        "engineering-lab:studio/prep"
+      ],
+      "summary": "When canonical lane is not eligible, prepare bounded HUD regression fixture or review E candidate integration contract against pinned source; no new CI/PR/merge.",
+      "acceptance": [
+        "actual reusable fixture or source-verified integration note",
+        "exact upstream path and SHA",
+        "no source/CI interference"
+      ],
+      "evidence": []
+    }
+  }
+}
