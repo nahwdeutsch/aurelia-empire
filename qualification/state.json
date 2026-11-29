@@ -2,15 +2,12 @@
   "schema": 1,
   "task_id": "HARNESS-FIXTURE-001",
   "role": "B",
-  "revision": 2,
-  "status": "RUNNING",
-  "lease": {
-    "owner": "B",
-    "token": "qualification-resume-2026-11-29T07:21:14.859Z",
-    "expires": "2026-11-29T07:30:14.859Z"
-  },
+  "revision": 3,
+  "status": "FIXTURE_TESTS_PASSED",
+  "lease": null,
   "scope": "SYNTHETIC_QUALIFICATION_ONLY",
   "checkpoint": "qualification/checkpoint.json",
-  "checkpoint_execution": "69",
-  "next_action": "Restore selectUnit, selectCity and save, then rerun the fixed six checks."
+  "checkpoint_execution": "70",
+  "next_action": "Independent review of synthetic qualification evidence only.",
+  "previous_failed_checkpoint_commit": "ad6dee49a6a75d1e6a0ce414e538f0be12e1c4a3"
 }

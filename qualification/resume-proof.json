@@ -1,0 +1,10 @@
+{
+  "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+  "first_execution": "69",
+  "resumed_execution": "70",
+  "first_commit": "ad6dee49a6a75d1e6a0ce414e538f0be12e1c4a3",
+  "previous_passed": 5,
+  "resumed_passed": 6,
+  "total": 6,
+  "product_accepted": false
+}

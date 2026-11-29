@@ -3,7 +3,7 @@
   "scope": "SYNTHETIC_QUALIFICATION_ONLY",
   "task_id": "HARNESS-FIXTURE-001",
   "role": "B",
-  "revision": 1,
+  "revision": 3,
   "spec_sha": "ed9d19941899ce2d0df87a9152e13ae2f073a3b2",
   "candidate": {
     "palette": {
@@ -12,7 +12,10 @@
       "ivory": "#F3EBDD"
     },
     "actions": [
-      "nextTurn"
+      "nextTurn",
+      "selectUnit",
+      "selectCity",
+      "save"
     ],
     "anchors": [
       "topbar",
@@ -37,7 +40,7 @@
       },
       {
         "id": "ACTIONS",
-        "status": "FAIL"
+        "status": "PASS"
       },
       {
         "id": "ANCHORS",
@@ -52,11 +55,11 @@
         "status": "PASS"
       }
     ],
-    "passed": 5,
+    "passed": 6,
     "total": 6,
-    "all_pass": false
+    "all_pass": true
   },
-  "next_action": "Restore selectUnit, selectCity and save, then rerun the fixed six checks.",
-  "status": "CHECKPOINTED",
-  "saved_utc": "2026-11-29T07:19:46.862Z"
+  "next_action": "Independent review of synthetic qualification evidence only.",
+  "status": "FIXTURE_TESTS_PASSED",
+  "saved_utc": "2026-11-29T07:21:23.010Z"
 }
