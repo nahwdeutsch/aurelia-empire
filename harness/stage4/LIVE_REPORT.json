@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "scope": "LIVE_N8N_MANUAL_V23_READ_ONLY",
+  "observed_utc": "2026-11-29T10:22:52.120Z",
+  "candidate_commit": "06acbb1970333f751a214f8e7c398f191ab1512b",
+  "workflow": {
+    "id": "cOfHI8kJnfGlCS3Z",
+    "version": "0cb4fab8-5303-4197-a09a-e926f45614df",
+    "active": false,
+    "settings": {
+      "executionOrder": "v1",
+      "availableInMCP": true,
+      "saveManualExecutions": true,
+      "executionTimeout": 20,
+      "callerPolicy": "none"
+    },
+    "codeMatches": true,
+    "credentials": 0
+  },
+  "initial_failure": {
+    "execution": "84",
+    "error": "INVALID_LEASE",
+    "cause": "Canonical state uses expires_utc; previous implementation did not accept that alias.",
+    "fix": "81eef4dc11c05f54562de038ce68bb097df81360"
+  },
+  "second_defect": {
+    "execution": "85",
+    "cause": "Canonical reconciliation mode returned independent lane CAS reference.",
+    "fix": "06acbb1970333f751a214f8e7c398f191ab1512b"
+  },
+  "final_ci": {
+    "id": 46251836950,
+    "engine": 68,
+    "batch": 26,
+    "actual_code_node_fixtures": 14,
+    "total": 108,
+    "passed": 108
+  },
+  "executions": [
+    {
+      "id": "84",
+      "status": "error",
+      "ms": 2637,
+      "error": "INVALID_LEASE [line 44]",
+      "revision": null,
+      "mode": null,
+      "claim_branch": null,
+      "task_id": null,
+      "validation": null
+    },
+    {
+      "id": "85",
+      "status": "success",
+      "ms": 1909,
+      "error": null,
+      "revision": 17,
+      "mode": "RECONCILE_OWN_LEASE",
+      "claim_branch": "engineering-lab",
+      "task_id": null,
+      "validation": "COMPLETION_REJECTED"
+    },
+    {
+      "id": "86",
+      "status": "success",
+      "ms": 1588,
+      "error": null,
+      "revision": 17,
+      "mode": "RECONCILE_OWN_LEASE",
+      "claim_branch": "orchestration",
+      "task_id": "F2-MENU-001",
+      "validation": "COMPLETION_REJECTED"
+    },
+    {
+      "id": "87",
+      "status": "success",
+      "ms": 1380,
+      "error": null,
+      "revision": 17,
+      "mode": "RECONCILE_OWN_LEASE",
+      "claim_branch": "orchestration",
+      "task_id": "F2-MENU-001",
+      "validation": "COMPLETION_REJECTED"
+    },
+    {
+      "id": "88",
+      "status": "success",
+      "ms": 1157,
+      "error": null,
+      "revision": 17,
+      "mode": "RECONCILE_OWN_LEASE",
+      "claim_branch": "orchestration",
+      "task_id": "F2-MENU-001",
+      "validation": "COMPLETION_REJECTED"
+    }
+  ],
+  "final_speed": {
+    "samples": [
+      1588,
+      1380,
+      1157
+    ],
+    "median_ms": 1380,
+    "max_ms": 1588,
+    "scope": "No active PR; canonical expired lease reconciliation"
+  },
+  "direct_github_comparison": {
+    "ref": "9a7c75bf6b7241d5221eb48923dbf1bb27753e8f",
+    "revision": 17,
+    "owner": "B",
+    "task": "F2-MENU-001",
+    "expiry": "2026-11-29T09:54:30Z",
+    "result": "RECONCILE_OWN_LEASE",
+    "claim_branch": "orchestration",
+    "matches": true
+  },
+  "limitations": [
+    "No active PR or candidate CI at time of live samples; complete evidence path still fixture-tested only.",
+    "No direct native MCP handshake; existing n8n connector manual workflow execution qualified.",
+    "Workflow remains inactive, callerPolicy none; availableInMCP=true is server-default exposure to existing n8n connector, not native gateway publication.",
+    "B holds unresolved expired canonical lease; no alteration to schedules, prompts or production state; do not steal or run conflicting experiment."
+  ],
+  "decision": "GO for live read-only no-PR canary; NO-GO for production rollout or independent scheduled B proof until lease reconciled and native endpoint/permissions qualified."
+}

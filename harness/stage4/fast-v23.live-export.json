@@ -1,0 +1,332 @@
+{
+  "name": "Studio Harness V2.3 — Fast Role Brief CANDIDATE",
+  "active": false,
+  "nodes": [
+    {
+      "id": "c58ac87e-4cf5-411b-bdf9-ae33c26be66d",
+      "name": "Manual fast qualification",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "64a5e31f-7371-462b-9348-c2962fa4f089",
+      "name": "Validate role request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const x=$input.first().json;const role=x.role??\"B\",operation=x.operation??\"brief\";const roles={A:\"planning-lab\",B:\"engineering-lab\",C:\"qa-lab\",D:\"product-direction\",E:\"art-lab\"};if(!Object.hasOwn(roles,role)||![\"brief\",\"get_assignment\",\"get_remaining_checks\",\"validate_completion\"].includes(operation))throw Error(\"INVALID_REQUEST\");return [{json:{role,operation,branch:roles[role],start_ms:Date.now()}}];"
+      }
+    },
+    {
+      "id": "7df8ad31-a6f9-409a-8dab-38367fb8149c",
+      "name": "Role tool input",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        192
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "role",
+              "type": "string"
+            },
+            {
+              "name": "operation",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "85dc6a5a-eead-4a75-888a-de80a25b7c2f",
+      "name": "Fetch GitHub refs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        448,
+        96
+      ],
+      "parameters": {
+        "method": "GET",
+        "authentication": "none",
+        "url": "https://api.github.com/repos/nahwdeutsch/aurelia-empire/branches?per_page=100",
+        "options": {
+          "timeout": 4000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "85b12694-792f-442b-a5de-a0a4b5d74d96",
+      "name": "Plan role-only snapshot",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const r=$input.first().json;const q=$(\"Validate role request\").first().json;if(r.statusCode!==200||!Array.isArray(r.body))throw Error(\"GITHUB_UNAVAILABLE: use V5\");const refs={};for(const b of new Set([\"main\",\"orchestration\",\"product-direction\",q.branch])){const s=r.body.find(x=>x.name===b)?.commit?.sha;if(!/^[a-f0-9]{40}$/.test(s??\"\"))throw Error(\"MISSING_REF_\"+b);refs[b]=s;}const root=\"https://raw.githubusercontent.com/nahwdeutsch/aurelia-empire/\";return [[\"state\",refs.orchestration,\"orchestration/state.json\"],[\"priority\",refs[\"product-direction\"],\"strategy/priority.json\"],[\"lane\",refs[q.branch],\"studio/lane.json\"]].map(([key,sha,path])=>({json:{key,url:root+sha+\"/\"+path,refs}}));"
+      }
+    },
+    {
+      "id": "a8087a82-4211-4c67-bc4a-f0da13497fe9",
+      "name": "Fetch three pinned files",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        896,
+        96
+      ],
+      "parameters": {
+        "method": "GET",
+        "authentication": "none",
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 4000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 3,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "c0d4f31d-2da2-49f1-9c78-fe385d291d01",
+      "name": "Plan exact evidence reads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "\"use strict\";\nconst KEYS=new Set([\"state\",\"priority\",\"lane\",\"spec\",\"pr\",\"run\",\"jobs\",\"artifacts\"]);\nconst record=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nfunction joinBatch(plans,responses){\n if(!Array.isArray(plans)||!Array.isArray(responses)||!plans.length||plans.length!==responses.length)throw Error(\"INCOMPLETE_BATCH\");\n const keys=new Set();\n for(const p of plans){\n  if(!record(p)||!KEYS.has(p.key)||keys.has(p.key)||typeof p.required!==\"boolean\")throw Error(\"INVALID_PLAN\");\n  keys.add(p.key);\n }\n const byIndex=new Map();\n for(const response of responses){\n  const pair=response?.pairedItem, i=pair?.item;\n  if(!record(response)||!record(pair)||!Object.hasOwn(pair,\"item\")||!Number.isSafeInteger(i)||i<0||i>=plans.length||byIndex.has(i)||!record(response.json))throw Error(\"INVALID_ASSOCIATION\");\n  if(Object.hasOwn(pair,\"input\")&&pair.input!==0)throw Error(\"AMBIGUOUS_INPUT\");\n  byIndex.set(i,response.json);\n }\n const values=Object.create(null),missing=[];\n for(let i=0;i<plans.length;i++){\n  const p=plans[i],r=byIndex.get(i);\n  if(!r||!Number.isInteger(r.statusCode)||r.statusCode<100||r.statusCode>599)throw Error(\"INVALID_HTTP_STATUS_\"+p.key);\n  if(r.statusCode!==200){\n   if(p.required)throw Error(\"REQUIRED_UNAVAILABLE_\"+p.key);\n   missing.push({key:p.key,statusCode:r.statusCode});continue;\n  }\n  if(Object.hasOwn(r,\"data\")&&Object.hasOwn(r,\"body\")&&r.data!==r.body)throw Error(\"CONFLICTING_PAYLOAD_\"+p.key);\n  const raw=r.data??r.body;\n  if(typeof raw!==\"string\"||!raw.trim())throw Error(\"INVALID_PAYLOAD_\"+p.key);\n  if(p.key===\"spec\")values[p.key]=raw;\n  else {\n   const value=JSON.parse(raw);\n   if(!record(value))throw Error(\"INVALID_JSON_OBJECT_\"+p.key);\n   values[p.key]=value;\n  }\n }\n return {values,missing};\n}\nconst items=$input.all();const planned=$(\"Plan role-only snapshot\").all();if(planned.length!==3)throw Error(\"INCOMPLETE_BATCH\");const snapshot=joinBatch(planned.map(p=>({key:p.json.key,required:true})),items).values;const refs=planned[0].json.refs,s=snapshot.state,q=$(\"Validate role request\").first().json;if(s.schema!==1||!Number.isSafeInteger(s.revision)||!/^orchestration\\/journal\\/[A-Za-z0-9_-]+\\.md$/.test(s.work_package??\"\")||snapshot.lane.role!==q.role||snapshot.lane.branch!==q.branch)throw Error(\"INVALID_BATCH\");const base={role:q.role,refs,...snapshot};const root=\"https://raw.githubusercontent.com/nahwdeutsch/aurelia-empire/\",api=\"https://api.github.com/repos/nahwdeutsch/aurelia-empire\";const urls=[{key:\"spec\",url:root+refs.orchestration+\"/\"+s.work_package}];if(Number.isSafeInteger(s.pr)&&s.pr>0&&Number.isSafeInteger(s.build_run_id)&&s.build_run_id>0&&/^[a-f0-9]{40}$/.test(s.head_sha??\"\")&&(q.role===\"C\"||q.role===\"B\"||q.operation!==\"get_assignment\")){const run=api+\"/actions/runs/\"+s.build_run_id;urls.push({key:\"pr\",url:api+\"/pulls/\"+s.pr},{key:\"run\",url:run},{key:\"jobs\",url:run+\"/jobs?per_page=100&filter=latest\"},{key:\"artifacts\",url:run+\"/artifacts?per_page=100\"});}return urls.map(u=>({json:{...u,base}}));"
+      }
+    },
+    {
+      "id": "7673a58d-e328-4f7d-8426-4140579f9ebe",
+      "name": "Fetch spec and exact CI evidence",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1344,
+        96
+      ],
+      "parameters": {
+        "method": "GET",
+        "authentication": "none",
+        "url": "={{ $json.url }}",
+        "options": {
+          "timeout": 4000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "batching": {
+            "batch": {
+              "batchSize": 5,
+              "batchInterval": 0
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "a922f7cb-7ad7-440c-ad4c-98e670a76e77",
+      "name": "Return role brief",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        96
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "\"use strict\";\nconst KEYS=new Set([\"state\",\"priority\",\"lane\",\"spec\",\"pr\",\"run\",\"jobs\",\"artifacts\"]);\nconst record=x=>x!==null&&typeof x===\"object\"&&!Array.isArray(x);\nfunction joinBatch(plans,responses){\n if(!Array.isArray(plans)||!Array.isArray(responses)||!plans.length||plans.length!==responses.length)throw Error(\"INCOMPLETE_BATCH\");\n const keys=new Set();\n for(const p of plans){\n  if(!record(p)||!KEYS.has(p.key)||keys.has(p.key)||typeof p.required!==\"boolean\")throw Error(\"INVALID_PLAN\");\n  keys.add(p.key);\n }\n const byIndex=new Map();\n for(const response of responses){\n  const pair=response?.pairedItem, i=pair?.item;\n  if(!record(response)||!record(pair)||!Object.hasOwn(pair,\"item\")||!Number.isSafeInteger(i)||i<0||i>=plans.length||byIndex.has(i)||!record(response.json))throw Error(\"INVALID_ASSOCIATION\");\n  if(Object.hasOwn(pair,\"input\")&&pair.input!==0)throw Error(\"AMBIGUOUS_INPUT\");\n  byIndex.set(i,response.json);\n }\n const values=Object.create(null),missing=[];\n for(let i=0;i<plans.length;i++){\n  const p=plans[i],r=byIndex.get(i);\n  if(!r||!Number.isInteger(r.statusCode)||r.statusCode<100||r.statusCode>599)throw Error(\"INVALID_HTTP_STATUS_\"+p.key);\n  if(r.statusCode!==200){\n   if(p.required)throw Error(\"REQUIRED_UNAVAILABLE_\"+p.key);\n   missing.push({key:p.key,statusCode:r.statusCode});continue;\n  }\n  if(Object.hasOwn(r,\"data\")&&Object.hasOwn(r,\"body\")&&r.data!==r.body)throw Error(\"CONFLICTING_PAYLOAD_\"+p.key);\n  const raw=r.data??r.body;\n  if(typeof raw!==\"string\"||!raw.trim())throw Error(\"INVALID_PAYLOAD_\"+p.key);\n  if(p.key===\"spec\")values[p.key]=raw;\n  else {\n   const value=JSON.parse(raw);\n   if(!record(value))throw Error(\"INVALID_JSON_OBJECT_\"+p.key);\n   values[p.key]=value;\n  }\n }\n return {values,missing};\n}\nfunction makeEngine(){\nconst REPO=\"nahwdeutsch/aurelia-empire\",ROLES={A:\"planning-lab\",B:\"engineering-lab\",C:\"qa-lab\",D:\"product-direction\",E:\"art-lab\"};\nconst isRole=x=>typeof x===\"string\"&&Object.hasOwn(ROLES,x);\nconst sha=x=>typeof x===\"string\"&&/^[a-f0-9]{40}$/.test(x);\nconst pos=x=>Number.isSafeInteger(x)&&x>0;\nconst clone=x=>JSON.parse(JSON.stringify(x));\nconst fail=x=>{throw Error(x)};\nconst validId=x=>typeof x===\"string\"&&/^[A-Z0-9][A-Z0-9_-]{1,79}$/.test(x);\nconst date=x=>typeof x===\"string\"&&Number.isFinite(Date.parse(x));\nconst specPath=x=>typeof x===\"string\"&&/^orchestration\\/journal\\/[A-Za-z0-9_-]+\\.md$/.test(x);\nconst requiredSteps=[\"Record project revision\",\"Record exact upstream revision\",\"Test source overlay\",\"Apply source overlay\",\"Build debug APK\",\"Verify APK identity and signature\"];\nfunction leaseInfo(l){if(l==null)return null;if(!isRole(l.owner))fail(\"INVALID_LEASE\");const expiry=[\"expires\",\"expires_at\",\"expires_utc\"].filter(k=>Object.hasOwn(l,k)).map(k=>l[k]);if(!expiry.length||expiry.some(v=>!date(v))||new Set(expiry.map(v=>Date.parse(v))).size!==1)fail(\"INVALID_LEASE\");return {owner:l.owner,expires:expiry[0],reconcile:true}}\nfunction checkSnapshot(x,now){\n if(!x||!isRole(x.role)||!date(now)||!x.refs||![\"main\",\"orchestration\",\"product-direction\",ROLES[x.role]].every(k=>sha(x.refs[k])))fail(\"INVALID_SNAPSHOT_REFS\");\n const s=x.state,l=x.lane;\n if(!s||s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||typeof s.paused!==\"boolean\"||!isRole(s.next_role)||!validId(s.item)||!sha(s.base_sha)||!sha(s.upstream_sha)||!specPath(s.work_package)||typeof s.status!==\"string\")fail(\"INVALID_STATE\");\n if(!l||l.role!==x.role||l.branch!==ROLES[x.role]||!Number.isSafeInteger(l.revision)||l.revision<0||!l.tasks||Array.isArray(l.tasks)||typeof l.tasks!==\"object\")fail(\"INVALID_LANE\");\n leaseInfo(s.lease);\n for(const [id,t] of Object.entries(l.tasks)){\n  if(!validId(id)||!t||t.role!==x.role||![\"READY\",\"RUNNING\",\"WAITING\",\"BLOCKED\",\"DONE\",\"FAILED\"].includes(t.status)||!Array.isArray(t.depends_on)||!Array.isArray(t.acceptance)||!t.acceptance.length||t.acceptance.some(a=>typeof a!==\"string\"||!a.trim())||(t.status===\"RUNNING\")!==Boolean(t.lease)||new Set(t.depends_on).size!==t.depends_on.length||t.depends_on.some(d=>d===id||!Object.hasOwn(l.tasks,d)))fail(\"INVALID_LANE_TASK\");\n  if(t.lease&&leaseInfo(t.lease).owner!==x.role)fail(\"WRONG_LEASE_OWNER\");\n  if(t.status===\"DONE\"&&(!Array.isArray(t.evidence)||!t.evidence.length))fail(\"MISSING_LANE_EVIDENCE\");\n }\n const seen=new Set(),stack=new Set();\n function visit(k){if(stack.has(k))fail(\"DEPENDENCY_CYCLE\");if(seen.has(k))return;stack.add(k);for(const d of l.tasks[k].depends_on)visit(d);stack.delete(k);seen.add(k)}\n Object.keys(l.tasks).forEach(visit);\n if(typeof x.spec!==\"string\"||!x.spec.trim()||x.spec.length>100000)fail(\"INVALID_SPEC\");\n return true;\n}\nfunction get_assignment(x,now){\n checkSnapshot(x,now);const s=x.state,l=x.lane,lease=leaseInfo(s.lease),role=x.role,branch=ROLES[role],entries=Object.entries(l.tasks);\n const current=entries.find(([,t])=>t.lease),ready=entries.find(([,t])=>t.status===\"READY\"&&t.depends_on.every(k=>l.tasks[k].status===\"DONE\"));\n const allowed={A:[\"PLAN_READY\"],B:[\"READY_FOR_BUILD\",\"FIX_REQUIRED\"],C:[\"BUILD_SUBMITTED\",\"WAITING_CI\",\"QA_READY\",\"BUILD_VERIFIED\",\"F0_READY\",\"BLOCKED\"]};\n let mode=\"NO_ELIGIBLE_TASK\",task=null;\n if(s.paused)mode=\"PAUSED\";\n else if(lease?.owner===role){mode=\"RECONCILE_OWN_LEASE\";task=s.item}\n else if(current) {mode=\"RECONCILE_LANE\";task=current[0]}\n else if(role===s.next_role&&!lease&&allowed[role]?.includes(s.status)){mode=\"CANONICAL\";task=s.item}\n else if(ready){mode=\"INDEPENDENT\";task=ready[0]}\n const p=x.priority;\n const fresh=!!p&&p.base_sha===x.refs.main&&Number.isSafeInteger(p.observed_state_revision)&&p.observed_state_revision<=s.revision&&date(p.valid_until)&&Date.parse(p.valid_until)>Date.parse(now);\n const canonical=mode===\"CANONICAL\"||mode===\"RECONCILE_OWN_LEASE\";const a={mode,task_id:task,role,claim_branch:canonical?\"orchestration\":branch,claim_head:canonical?x.refs.orchestration:x.refs[branch],implementation_branch:canonical?s.branch:null,revision:canonical?s.revision:l.revision,canonical_revision:s.revision,base_sha:s.base_sha,spec_ref:x.refs.orchestration,priority_fresh:fresh,requires_fresh_CAS:true,lease_reconciliation_required:mode===\"RECONCILE_OWN_LEASE\"||mode===\"RECONCILE_LANE\"};\n if(mode===\"INDEPENDENT\"){a.summary=ready[1].summary;a.acceptance=ready[1].acceptance}\n if(mode===\"CANONICAL\"){a.specification=x.spec;a.spec_path=s.work_package}\n return a;\n}\nfunction get_remaining_checks(x,now){\n checkSnapshot(x,now);const s=x.state,e=x.evidence??{},p=e.pr,r=e.run,j=e.jobs?.jobs,a=e.artifacts?.artifacts;\n const exactPr=pos(s.pr)&&sha(s.head_sha)&&p?.number===s.pr&&p.state===\"open\"&&p.head?.sha===s.head_sha&&p.head?.ref===s.branch&&p.head?.repo?.full_name===REPO&&p.base?.repo?.full_name===REPO&&p.base?.ref===\"main\"&&p.base?.sha===s.base_sha;\n const exactRun=exactPr&&pos(s.build_run_id)&&r?.id===s.build_run_id&&r.head_sha===s.head_sha&&r.head_branch===s.branch&&r.event===\"pull_request\"&&r.path===\".github/workflows/aurelia-f0.yml\"&&r.head_repository?.full_name===REPO&&r.repository?.full_name===REPO;\n const green=exactRun&&r.status===\"completed\"&&r.conclusion===\"success\";\n const goodJobs=green&&Array.isArray(j)?j.filter(v=>v.name===\"build\"&&v.run_id===r.id&&v.head_sha===s.head_sha&&v.run_attempt===r.run_attempt&&v.status===\"completed\"&&v.conclusion===\"success\"&&requiredSteps.every(n=>v.steps?.some(t=>t.name===n&&t.status===\"completed\"&&t.conclusion===\"success\"))):[];\n const goodArts=green&&Array.isArray(a)?a.filter(v=>v.name===\"aurelia-f0-android\"&&v.expired===false&&pos(v.id)&&pos(v.size_in_bytes)&&/^sha256:[a-f0-9]{64}$/.test(v.digest??\"\")&&v.workflow_run?.id===r.id&&v.workflow_run?.head_sha===s.head_sha&&(!s.artifact_id||s.artifact_id===v.id)):[];\n const ck=(id,pass,reason)=>({id,status:pass?\"VERIFIED\":\"UNSATISFIED\",reason});\n const checks=[ck(\"SPEC_PRESENT\",true,\"pinned specification\"),ck(\"BASE_CURRENT\",s.base_sha===x.refs.main,\"exact current main\"),ck(\"NOT_PAUSED\",!s.paused,\"owner pause gate\"),ck(\"EXACT_PR\",exactPr,\"exact own-repo PR head and base\"),ck(\"EXACT_CI\",exactRun,\"exact workflow run and repository\"),ck(\"CI_GREEN\",green,\"completed success\"),ck(\"MANDATORY_STEPS\",goodJobs.length===1,\"exact run attempt and mandatory job steps\"),ck(\"ARTIFACT_METADATA\",goodArts.length===1,\"one matching unexpired artifact metadata\"),ck(\"INDEPENDENT_RUNTIME\",false,\"C verifies actual APK and physical runtime\"),ck(\"INDEPENDENT_ACCEPTANCE\",false,\"C independently verifies spec and merge gate\")];\n return {checks,remaining:checks.filter(c=>c.status!==\"VERIFIED\").map(c=>c.id),engineering_status:checks.slice(0,8).every(c=>c.status===\"VERIFIED\")?\"READY_FOR_C_REVIEW\":\"ENGINEERING_EVIDENCE_INCOMPLETE\",artifact:goodArts.length===1?{id:goodArts[0].id,digest:goodArts[0].digest}:null};\n}\nfunction diagnose_failure(code,checks=[]){\n const map={GITHUB_UNAVAILABLE:[\"EXTERNAL\",\"Use original V5 connector once; do not infer state.\"],N8N_UNAVAILABLE:[\"EXTERNAL\",\"Use original V5; do not retry repeatedly.\"],STALE_HEAD:[\"CONFLICT\",\"Re-read actual ref and reconcile; never force.\"],LEASE_EXPIRED:[\"CONFLICT\",\"Inspect actual side effects before recovery.\"],STALE_SPEC:[\"DEPENDENCY\",\"Refresh exact specification and D direction.\"],TEST_FAILED:[\"TEST\",\"Inspect failed IDs, correct defect, rerun affected fixed suite.\"],CI_PENDING:[\"EXTERNAL\",\"Checkpoint, perform eligible independent work; no duplicate CI.\"],APPROVAL_REQUIRED:[\"APPROVAL\",\"Stop affected side effect; preserve C gate.\"]};\n const a=Object.hasOwn(map,code)?map[code]:[\"UNKNOWN\",\"Fail closed; record evidence and use V5.\"];\n return {code,category:a[0],next:a[1],failed:checks.filter(c=>c.status===\"FAIL\"||c.status===\"UNSATISFIED\").map(c=>c.id),retry_identical:false};\n}\nfunction fixtureChecks(candidate){\n if(!candidate||typeof candidate!==\"object\")fail(\"INVALID_FIXTURE\");\n // Fixed synthetic software task: normalize the requested HUD palette and preserve source actions.\n // Actual deterministic checks over the supplied data, not caller-supplied PASS flags.\n const palette=candidate.palette??{},actions=candidate.actions??[],anchors=candidate.anchors??[];\n const lum=h=>{if(typeof h!==\"string\"||!/^#[0-9A-Fa-f]{6}$/.test(h))return NaN;return h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)};\n const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};\n const checks=[[\"PALETTE\",palette.navy===\"#142334\"&&palette.gold===\"#D8B675\"&&palette.ivory===\"#F3EBDD\"],[\"CONTRAST\",ratio(palette.gold,palette.navy)>=4.5&&ratio(palette.ivory,palette.navy)>=4.5],[\"ACTIONS\",Array.isArray(actions)&&actions.join(\"|\")===\"nextTurn|selectUnit|selectCity|save\"],[\"ANCHORS\",Array.isArray(anchors)&&anchors.join(\"|\")===\"topbar|nextTurn|unitPanel\"&&new Set(anchors).size===3],[\"ROLLBACK\",candidate.rollback===\"REMOVE_ISOLATED_OVERLAY\"],[\"SCOPE\",candidate.gameplayChanged===false&&candidate.globalSkinChanged===false]];\n return checks.map(([id,pass])=>({id,status:pass?\"PASS\":\"FAIL\"}));\n}\nfunction run_acceptance_tests(suite,candidate){\n if(suite!==\"HUD_CONTRACT_FIXTURE_V1\")fail(\"SUITE_NOT_ALLOWLISTED\");\n const checks=fixtureChecks(candidate);return {scope:\"SYNTHETIC_QUALIFICATION_ONLY\",suite,checks,passed:checks.filter(c=>c.status===\"PASS\").length,total:checks.length,all_pass:checks.every(c=>c.status===\"PASS\")};\n}\nfunction validate_completion(request){\n if(request?.scope===\"SYNTHETIC_QUALIFICATION_ONLY\"){\n  const t=run_acceptance_tests(request.suite,request.candidate);\n  return {status:t.all_pass?\"FIXTURE_ACCEPTED\":\"COMPLETION_REJECTED\",scope:t.scope,remaining:t.checks.filter(c=>c.status!==\"PASS\").map(c=>c.id),evidence:t,product_accepted:false};\n }\n if(request?.scope!==\"LIVE_READ_ONLY\")fail(\"INVALID_COMPLETION_SCOPE\");\n const r=get_remaining_checks(request.snapshot,request.now);\n return {status:\"COMPLETION_REJECTED\",product_accepted:false,...r};\n}\nfunction save_checkpoint(req,now){\n // Pure intent preparation. Only qualification branch writes are authorized by this prototype.\n // Transport must perform expected-head CAS, verify resulting ref, and independently re-read bytes.\n if(!req||req.branch!==\"harness-qualification\"||req.role!==\"B\"||req.task_id!==\"HARNESS-FIXTURE-001\"||!sha(req.expected_head)||!sha(req.observed_head)||!sha(req.spec_sha)||!date(now))fail(\"CHECKPOINT_SCOPE_REJECTED\");\n if(req.expected_head!==req.observed_head)fail(\"STALE_HEAD\");\n const l=req.lease;\n if(!l||l.owner!==req.role||typeof l.token!==\"string\"||!l.token||l.token!==req.expected_token||!date(l.expires)||Date.parse(l.expires)<=Date.parse(now)||Date.parse(l.expires)-Date.parse(now)>600000)fail(\"LEASE_INVALID\");\n if(!Number.isSafeInteger(req.revision)||req.revision<0||typeof req.next_action!==\"string\"||!req.next_action.trim()||req.next_action.length>500||!req.candidate)fail(\"INVALID_CHECKPOINT\");\n const q=req.candidate;if(!q||typeof q!==\"object\"||Array.isArray(q)||Object.keys(q).some(k=>![\"palette\",\"actions\",\"anchors\",\"rollback\",\"gameplayChanged\",\"globalSkinChanged\"].includes(k))||!q.palette||typeof q.palette!==\"object\"||Object.keys(q.palette).some(k=>![\"navy\",\"gold\",\"ivory\"].includes(k))||!Array.isArray(q.actions)||!Array.isArray(q.anchors)||q.actions.length>20||q.anchors.length>20||[...q.actions,...q.anchors,...Object.values(q.palette),q.rollback].some(v=>typeof v!==\"string\"||v.length>100)||typeof q.gameplayChanged!==\"boolean\"||typeof q.globalSkinChanged!==\"boolean\")fail(\"UNSAFE_CHECKPOINT_DATA\");\n const test=run_acceptance_tests(\"HUD_CONTRACT_FIXTURE_V1\",q);\n return {branch:req.branch,expected_head:req.expected_head,force:false,path:\"qualification/checkpoint.json\",record:{schema:1,scope:\"SYNTHETIC_QUALIFICATION_ONLY\",task_id:req.task_id,role:req.role,revision:req.revision+1,spec_sha:req.spec_sha,candidate:clone(req.candidate),test,next_action:req.next_action,status:test.all_pass?\"FIXTURE_TESTS_PASSED\":\"CHECKPOINTED\",saved_utc:now},persisted:false,requires_transport_CAS:true};\n}\nreturn {get_assignment,get_remaining_checks,run_acceptance_tests,diagnose_failure,save_checkpoint,validate_completion,checkSnapshot};\n}\n\nconst items=$input.all(),p=$(\"Plan exact evidence reads\").all();if(!p.length)throw Error(\"INCOMPLETE_EVIDENCE_BATCH\");const joined=joinBatch(p.map(v=>({key:v.json.key,required:v.json.key===\"spec\"})),items);const x={...p[0].json.base,spec:joined.values.spec,evidence:Object.fromEntries(Object.entries(joined.values).filter(([k])=>k!==\"spec\"))};const E=makeEngine(),now=new Date().toISOString(),q=$(\"Validate role request\").first().json;const assignment=E.get_assignment(x,now);const validation=E.validate_completion({scope:\"LIVE_READ_ONLY\",snapshot:x,now});const summary={schema:2,project:\"AURELIA\",read_only:true,role:q.role,operation:q.operation,revision:x.state.revision,refs:x.refs,assignment,validation,elapsed_ms:Date.now()-q.start_ms,requests:4+p.length,unavailable_evidence:joined.missing,observed_utc:now,warning:\"Advisory only. Re-read GitHub and acquire verified CAS before writes. Fallback V5 on any failure or timeout.\"};if(q.operation===\"get_assignment\")delete summary.validation;if(q.operation===\"get_remaining_checks\"||q.operation===\"validate_completion\")delete summary.assignment;return [{json:summary}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual fast qualification": {
+      "main": [
+        [
+          {
+            "node": "Validate role request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate role request": {
+      "main": [
+        [
+          {
+            "node": "Fetch GitHub refs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Role tool input": {
+      "main": [
+        [
+          {
+            "node": "Validate role request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch GitHub refs": {
+      "main": [
+        [
+          {
+            "node": "Plan role-only snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan role-only snapshot": {
+      "main": [
+        [
+          {
+            "node": "Fetch three pinned files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch three pinned files": {
+      "main": [
+        [
+          {
+            "node": "Plan exact evidence reads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan exact evidence reads": {
+      "main": [
+        [
+          {
+            "node": "Fetch spec and exact CI evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch spec and exact CI evidence": {
+      "main": [
+        [
+          {
+            "node": "Return role brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "saveManualExecutions": true,
+    "executionTimeout": 20,
+    "callerPolicy": "none"
+  },
+  "nodeGroups": [
+    {
+      "id": "d109278b-7a5d-408b-9024-ae898a7585a2",
+      "name": "Role snapshot",
+      "nodeNames": [
+        "Fetch GitHub refs",
+        "Plan role-only snapshot",
+        "Fetch three pinned files"
+      ],
+      "description": "Pinned GET-only role snapshot."
+    },
+    {
+      "id": "f70125d0-c093-45d3-a56f-f37aa2498d35",
+      "name": "Evidence",
+      "nodeNames": [
+        "Plan exact evidence reads",
+        "Fetch spec and exact CI evidence",
+        "Return role brief"
+      ],
+      "description": "Explicit response pairing and conservative validation."
+    }
+  ]
+}
