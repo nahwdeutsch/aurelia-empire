@@ -1,29 +1,25 @@
 {
   "schema": 1,
-  "revision": 11,
+  "revision": 12,
   "cycle": 2,
   "phase": "F1_PREPARATION",
-  "next_role": "B",
-  "status": "READY_FOR_BUILD",
+  "next_role": "C",
+  "status": "BUILD_SUBMITTED",
   "item": "F1-OVERLAY-002",
   "base_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d",
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
-  "build_run_id": null,
+  "build_run_id": 46221147137,
   "artifact_id": null,
-  "lease": {
-    "owner": "B",
-    "token": "B-F1-OVERLAY-002-r11",
-    "expires_at": "2026-11-29T04:05:00Z"
-  },
-  "pr": null,
+  "lease": null,
+  "pr": 2,
   "checks": {
-    "build": "PASS_F1",
+    "build": "PENDING_CI",
     "artifact_download": "PASS",
     "sha256": "PASS_LOCAL",
     "signature": "PASS_CI_V2",
     "package": "PASS_CI",
     "device": "PENDING_LOW_BATTERY",
-    "overlay_tests": "PASS_CI"
+    "overlay_tests": "PENDING_CI"
   },
   "blockers": [
     "F0 device test deferred: battery below minimum threshold and not charging."
@@ -33,7 +29,7 @@
     "paid_services": false,
     "active_ci_builds_max": 1
   },
-  "handoff": "Implement F1-OVERLAY-002 only; post-merge CI passed; F0 device gate remains pending.",
+  "handoff": "Review PR #2 exact head and CI run 46221147137; independently verify fail-closed regression cases. F0 runtime still pending.",
   "paused": false,
   "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
   "f0_build_run_id": 46213007315,
@@ -45,7 +41,7 @@
     "C": 0
   },
   "branch": "engineer/f1-overlay-002",
-  "head_sha": null,
+  "head_sha": "43953f607855434d2bfd4359749c53bdade15c51",
   "merge_sha": null,
   "previous_work": {
     "item": "F1-CI-001",
