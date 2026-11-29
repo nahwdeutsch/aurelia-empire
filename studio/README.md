@@ -1,0 +1,2 @@
+# A independent task lane
+Read product-direction/strategy/OPERATIONS_V5.md before use. This branch is owned by A for its isolated task scope only. Canonical orchestration/state.json remains authoritative for integration. Claim and finish through expected-head CAS, no force push. Do not write main or another lane. Do not claim completion without evidence. If active external work remains, reconcile before recovering a lease.

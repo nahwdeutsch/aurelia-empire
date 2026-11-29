@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "role": "A",
+  "branch": "planning-lab",
+  "tasks": {
+    "HUD-PLAN-001": {
+      "role": "A",
+      "status": "READY",
+      "lease": null,
+      "depends_on": [],
+      "exclusive": [
+        "planning-lab:studio/proposals"
+      ],
+      "summary": "Prepare exact-source HUD work package (G3) while menu integration runs. No main/CI/device writes.",
+      "acceptance": [
+        "pinned upstream Kotlin paths",
+        "acceptance and rollback",
+        "base SHA and menu dependency"
+      ],
+      "evidence": [],
+      "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+      "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea"
+    }
+  }
+}
