@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "scope": "INTERACTIVE_CHAT_WITH_ISOLATED_GITHUB_CI_NOT_INDEPENDENT_SCHEDULED_AGENT",
+  "source": "c183068d94a1c7a43bb6cb395963222c240fec43",
+  "red": {
+    "commit": "f422db4fb39916b70d4229445856169819886659",
+    "run": 46239623601,
+    "job": 141273250554,
+    "passed": 7,
+    "failed": 19,
+    "total": 26
+  },
+  "green": {
+    "commit": "20c54d86c693afef12f4d9a67f61295c0863e011",
+    "run": 46239701625,
+    "job": 141273487715,
+    "passed": 26,
+    "failed": 0,
+    "total": 26,
+    "only_changed_path": "harness/stage4/batch.cjs"
+  },
+  "candidate": {
+    "commit": "22f888f2bdb7cbf1444e78a431fb63807e33dbe9",
+    "run": 46239880482,
+    "job": 141274036163,
+    "existing_tests": 62,
+    "batch_tests": 26,
+    "code_node_tests": 13,
+    "total_passed": 101,
+    "total_tests": 101,
+    "reproducible_export": true,
+    "scope": "Actual exported Code-node JS executed under Node vm with simulated n8n input/output helpers; not live n8n or native MCP"
+  },
+  "frozen_test_blob": "20f86e59281f926eede5794be61eb64fe4dc9bac",
+  "safety": {
+    "main_unchanged": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+    "orchestration_unchanged": "f6eacf5d706dfa88e7b73afd35c569172f44e0ca",
+    "studio_harness_unchanged": "c183068d94a1c7a43bb6cb395963222c240fec43",
+    "agents_and_schedules_unchanged_by_this_task": true,
+    "production_workflows_unchanged_by_this_task": true,
+    "no_paid_services_or_model_api": true
+  },
+  "blocker": {
+    "n8n": "Tunnel-client has not been seen for 300 seconds",
+    "desktop_commander": "Both registered devices offline at check",
+    "verified_twice": true
+  },
+  "decision": "GO for isolated code candidate; NO-GO for production rollout or independent agent effectiveness claim."
+}
