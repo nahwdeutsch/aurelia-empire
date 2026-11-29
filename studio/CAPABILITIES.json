@@ -1,7 +1,10 @@
 {
   "github_cas": {
-    "status": "VERIFIED",
-    "evidence": "orchestration CAS probe and successful ref updates"
+    "status": "VERIFIED_STALE_REJECTION_AND_INDEPENDENT_REFS",
+    "evidence": [
+      "1340bade37b58333870073e98a120a232fc76171",
+      "ee42f75ea4548d947ba8d9ab514983e30a9ce6bb"
+    ]
   },
   "github_actions": {
     "status": "VERIFIED",
@@ -15,17 +18,32 @@
     "evidence": "C journal: connected, Xiaomi input restriction; background install unverified"
   },
   "cloud_emulator": {
-    "status": "PILOT_IN_PROGRESS",
-    "run_id": 46229720611
+    "status": "VERIFIED_INSTALL_LAUNCH_RELAUNCH_ONLY",
+    "run_id": 46229720611,
+    "artifact_id": 15297418854,
+    "api": 35,
+    "screen": [
+      2400,
+      1080
+    ],
+    "pss_kib": 105297,
+    "ui_followup_run": 46230368238
   },
   "art_generation": {
     "status": "VERIFIED_CANDIDATES_ONLY",
-    "run_id": 46229643875,
-    "artifact_id": 15297517549
+    "run_id": 46229720611,
+    "artifact_id": 15297418854,
+    "shape_iou": [
+      0.9604,
+      0.9709
+    ],
+    "handoff": "art-lab@e894837e11625e5461558611e1d5f0a8fd7703f6"
   },
   "screenshot_diff": {
-    "status": "UNIT_TESTED",
-    "run_id": 46229643875
+    "status": "UNIT_TESTED_AND_ACTUAL_PAIR_COMPARED",
+    "run_id": 46229720611,
+    "changed_pixels": 0,
+    "scope": "language-screen with OS overlay; not approved golden"
   },
   "limits": {
     "paid_services": false,

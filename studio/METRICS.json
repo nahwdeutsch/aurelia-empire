@@ -19,5 +19,77 @@
     "duplicate_ci": 0,
     "undocumented_changes": 0
   },
-  "note": "D updates from distinct measured events, separate product CI and V5 pilot."
+  "note": "D updates from distinct measured events, separate product CI and V5 pilot.",
+  "pilot": {
+    "runs": [
+      {
+        "id": 46229643875,
+        "result": "FAIL",
+        "reason": "historical artifact had six files, no project SHA file"
+      },
+      {
+        "id": 46229720611,
+        "result": "PASS",
+        "tests": 12,
+        "artifact_id": 15297418854
+      },
+      {
+        "id": 46230368238,
+        "result": "IN_PROGRESS"
+      }
+    ],
+    "art_shape_iou_improvement": {
+      "first": [
+        0.8513,
+        0.8606
+      ],
+      "second": [
+        0.9604,
+        0.9709
+      ]
+    },
+    "independent_cas": "PASS"
+  },
+  "last_run_snapshot": {
+    "coverage": "latest recorded run for each of five agents, mixed pre/post migration, not throughput sample",
+    "observations": [
+      {
+        "role": "A",
+        "run_id": "8ab22509-8300-8328-991d-88746bbf2cc9",
+        "duration_seconds": 13.8,
+        "outcome": "SKIPPED",
+        "reason": "old serial wait"
+      },
+      {
+        "role": "B",
+        "run_id": "bd0adc3e-d480-8326-a3cc-e57cb6b08677",
+        "duration_seconds": 8.9,
+        "outcome": "BLOCKED",
+        "reason": "context incomplete before claim"
+      },
+      {
+        "role": "C",
+        "run_id": "28f6d7de-d65c-8323-a71d-5c5f1fe489ed",
+        "duration_seconds": 35.1,
+        "outcome": "SKIPPED",
+        "reason": "old serial wait"
+      },
+      {
+        "role": "D",
+        "run_id": "e3df0b33-1134-8332-9df6-3903896c4853",
+        "duration_seconds": 31.7,
+        "outcome": "PARTIAL_REVIEW",
+        "reason": "no new priority; CI review incomplete"
+      },
+      {
+        "role": "E",
+        "run_id": "f29dfcd1-ab4c-8324-8cba-feca019f1f19",
+        "duration_seconds": 79.5,
+        "outcome": "DELIVERED",
+        "evidence": "art-lab@15c31811c9d327587ac90a3c6d25dec17c9d47ca"
+      }
+    ],
+    "productive_rate": null,
+    "note": "Do not estimate rate from one mixed snapshot. B context overhead triggers compact Runpack experiment."
+  }
 }
