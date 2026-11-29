@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 14,
+  "revision": 15,
   "cycle": 3,
   "phase": "F1_PREPARATION",
   "next_role": "A",
@@ -10,7 +10,11 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": 46221147137,
   "artifact_id": 15294440923,
-  "lease": null,
+  "lease": {
+    "owner": "A",
+    "token": "A-20261129T042157Z-r15-menu",
+    "expires_at": "2026-11-29T04:36:57Z"
+  },
   "pr": 2,
   "checks": {
     "build": "PASS_EXACT_PR_HEAD",
