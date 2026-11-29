@@ -1,0 +1,75 @@
+name: Studio V5 bounded qualification
+on:
+  push:
+    branches: [studio-v5]
+    paths: ['studio/**', '.github/workflows/studio-v5-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurelia-f0
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/studio-v5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Validate studio rules
+        run: |
+          python3 -m pip install --disable-pip-version-check -r studio/requirements.txt
+          python3 -m unittest discover -s studio -p 'test_*.py' -v
+      - name: Checkout exact upstream terrain reference
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          repository: yairm210/Unciv
+          ref: 4a3cae2f424e88216adcb3521f16ec38418d3bef
+          path: art-reference
+          sparse-checkout: android/Images.Tilesets/TileSets/HexaRealm/Tiles
+          persist-credentials: false
+      - name: Generate and validate original terrain candidates
+        run: |
+          test "$(git -C art-reference rev-parse HEAD)" = '4a3cae2f424e88216adcb3521f16ec38418d3bef'
+          python3 studio/art_pipeline.py art-reference/android/Images.Tilesets/TileSets/HexaRealm/Tiles studio-out/art
+      - name: Retrieve immutable F0 artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/nahwdeutsch/aurelia-empire/actions/artifacts/15290492980/zip > /tmp/aurelia-baseline.zip
+          python3 studio/verify_baseline.py /tmp/aurelia-baseline.zip baseline
+          mkdir -p studio-out/qa
+          git rev-parse HEAD > studio-out/qa/studio-commit.txt
+          cp baseline/project-commit.txt baseline/upstream-commit.txt baseline/SHA256SUMS studio-out/qa/
+      - name: Enable KVM on disposable public runner
+        run: |
+          test -e /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Android emulator baseline smoke
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-boot-timeout: 360
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+            "$BUILD_TOOLS/apksigner" verify --verbose baseline/AURELIA-F0-debug.apk
+            "$BUILD_TOOLS/aapt" dump badging baseline/AURELIA-F0-debug.apk | grep "package: name='com.aurelia.empire'"
+            python3 studio/qa_smoke.py baseline/AURELIA-F0-debug.apk
+      - name: Upload qualification evidence (including failure)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-v5-qualification
+          path: studio-out/
+          if-no-files-found: warn
+          retention-days: 7
