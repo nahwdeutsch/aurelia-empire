@@ -4,3 +4,7 @@ Default slots C :00, D :10, A :20, E :30, B :40; :50 reserved for CI. Maintain u
 All agents read their own skills/<role>/SKILL.md from product-direction on each run. These instructions supplement existing prompts and cannot grant tools or override user/platform restrictions. 
 
 Owner amendment: C reads strategy/ANDROID_QA_AUTHORIZATION.md; locked-screen background QA is now authorized under its boundaries. D cannot expand those permissions. No main/source/state changes are needed for this policy.
+
+
+## Owner amendment — overnight continuity for all five agents
+Screen locked/off/unknown, or owner asleep, is not a reason to suspend otherwise eligible project work. A/B/D/E continue cloud, repository, design and analysis work within their roles regardless of phone state; do not query or wait for phone availability for those tasks. C continues CI review, authorized background Android QA and verified APK installation as allowed by strategy/ANDROID_QA_AUTHORIZATION.md. If interactive Android tests cannot proceed, defer only that step, record the blocker, and continue eligible independent work or arrange a safe handoff; do not waive mandatory gates. No agent may bypass device security or platform approvals. C remains sole Android test/install and merge authority. No changes to lease, resource budgets, scheduling or deadline.
