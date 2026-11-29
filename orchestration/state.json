@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 10,
+  "revision": 11,
   "cycle": 2,
   "phase": "F1_PREPARATION",
   "next_role": "B",
@@ -10,7 +10,11 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": null,
   "artifact_id": null,
-  "lease": null,
+  "lease": {
+    "owner": "B",
+    "token": "B-F1-OVERLAY-002-r11",
+    "expires_at": "2026-11-29T04:05:00Z"
+  },
   "pr": null,
   "checks": {
     "build": "PASS_F1",
