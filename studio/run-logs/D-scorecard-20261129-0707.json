@@ -1,0 +1,14 @@
+{
+  "run_id": "D-scorecard-20261129-0707",
+  "role": "D",
+  "task_id": "M1-SCORECARD-001",
+  "eligible": true,
+  "outcome": "DELIVERED",
+  "product_visible": false,
+  "evidence": [
+    "studio/METRICS.json",
+    "strategy/priority.json",
+    "studio/run-logs/D-scorecard-20261129-0707.json"
+  ],
+  "observed_at": "2026-11-29T07:07:37.874Z"
+}

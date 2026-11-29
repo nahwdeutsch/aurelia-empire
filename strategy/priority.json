@@ -2,33 +2,32 @@
   "schema": 1,
   "milestone": "M1",
   "deadline_utc": "2026-12-02T04:00:00Z",
-  "observed_state_revision": 14,
+  "observed_state_revision": 16,
   "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
   "gate": "G2",
-  "priority": "Next package F2-MENU-001: actual main-menu redesign on isolated experimental branch; no further generic F1 refactoring. C rechecks F0 device eligibility independently at its next eligible run; no visual merge until runtime gate.",
-  "scope": "A identifies pinned upstream menu screen and exact overlay paths; B implements small original AURELIA branding, restrained navy/slate/gold/ivory palette, Play/Continue/Settings hierarchy preserving existing callbacks and localization; E prepares compatible menu assets only if needed. No economy or HUD changes in this package.",
+  "priority": "Keep active F2-MENU-001 unchanged. Next future package F2-HUD-001 only after menu base and D priority reconciliation; reuse A's source-verified contract. Immediate existing-lane recovery: B prioritize atomic claim and actual menu overlay checkpoint over repeated context reports; C independently review candidate QA and authorized F0 background installation, request unlocked window for interactive tests if needed.",
+  "scope": "No active package change. Future HUD scope per planning-lab@44bbf9fec56a57e1f667798c1a2331d32cc7a541, reconcile exact accepted menu base first. Defer stretch features.",
   "acceptance": [
-    "Actual upstream Kotlin screen modified through reproducible overlay wired into CI",
-    "Existing actions and localization preserved; landscape layout checked where possible",
-    "Exact PR-head APK and CI evidence; actual game-only screenshot when C can safely test",
-    "No main merge until C confirms runtime gate; mockups are not acceptance evidence"
+    "Existing menu acceptance and C physical gates unchanged",
+    "Future HUD contract nine criteria retained after reconciliation",
+    "Measure next 2–3 cycles: actual claim, committed checkpoint, exact-head CI and device evidence; no report-only delivery"
   ],
   "evidence": [
-    "PR #2 merged 6f86154cfb2709693a7455bccc4b7acd54eff4ea",
-    "Post-merge CI 46222972637 success",
-    "PR #2 changes only overlay and tests; 0/2 accepted packages visibly improve game",
-    "F0 battery 83%, ADB connected, foreground/lock safety unconfirmed per revision 14",
-    "art-lab has no candidate assets"
+    "PR #1 and #2 merged; actual file lists infrastructure only; 0/2 visible accepted",
+    "Product CI 5/6 successful; latest main 46222972637",
+    "Candidate QA 46231517135 success, artifact 15297808920; C semantic review pending; no physical pass",
+    "A HUD proposal 44bbf9fec56a57e1f667798c1a2331d32cc7a541 ready for future reconciliation",
+    "Latest B run b24c463a-6264-8331-ae45-32288dd124e9 ended before claim; C/E also no writes"
   ],
   "scorecard": {
     "G1": "PARTIAL_BUILD_VERIFIED_INSTALL_PENDING",
-    "G2": "NOT_STARTED",
-    "G3": "NOT_STARTED",
-    "G4": "NOT_STARTED",
-    "G5": "BLOCKED_DEVICE_ELIGIBILITY"
+    "G2": "SPEC_READY_NO_BUILD",
+    "G3": "SPEC_DELIVERED_NOT_IMPLEMENTED",
+    "G4": "CANDIDATE_NOT_INTEGRATED",
+    "G5": "BLOCKED_PHYSICAL_EVIDENCE"
   },
   "status": "ACTION_REQUIRED",
-  "valid_until": "2026-11-29T06:00:00Z",
-  "next_measurement": "2026-11-29T05:10:00Z",
-  "schedule_decision": "Keep current slots; CI completed before review; no evidence of scheduling bottleneck."
+  "valid_until": "2026-11-29T10:10:00Z",
+  "next_measurement": "2026-11-29T08:10:00Z",
+  "schedule_decision": "No schedule changes; observed short pre-claim stops, not CI slot contention."
 }

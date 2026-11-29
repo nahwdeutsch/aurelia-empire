@@ -1,17 +1,13 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "role": "D",
   "branch": "product-direction",
   "tasks": {
     "M1-SCORECARD-001": {
       "role": "D",
-      "status": "RUNNING",
-      "lease": {
-        "owner": "D",
-        "token": "D-scorecard-20261129-0707",
-        "expires": "2026-11-29T07:16:19.993Z"
-      },
+      "status": "DONE",
+      "lease": null,
       "depends_on": [],
       "exclusive": [],
       "summary": "Measure post-V5 agent runs and prioritize visible M1 delivery; classify blockers and propose one bounded correction if evidenced.",
@@ -21,7 +17,11 @@
         "no active package/deadline/security changes",
         "next actionable priority and evidence"
       ],
-      "evidence": []
+      "evidence": [
+        "studio/METRICS.json",
+        "strategy/priority.json",
+        "studio/run-logs/D-scorecard-20261129-0707.json"
+      ]
     }
   }
 }

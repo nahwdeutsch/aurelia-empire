@@ -47,50 +47,10 @@
       },
       {
         "id": 46231517135,
-        "result": "IN_PROGRESS",
+        "result": "PASS_EXECUTION",
         "source_run": 46222972637,
-        "steps": [
-          {
-            "name": "Set up job",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Validate request and verifier",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Retrieve exact successful candidate artifact",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Enable KVM on disposable runner",
-            "status": "completed",
-            "conclusion": "success"
-          },
-          {
-            "name": "Run exact candidate smoke and capture menu",
-            "status": "in_progress",
-            "conclusion": null
-          },
-          {
-            "name": "Upload evidence",
-            "status": "pending",
-            "conclusion": null
-          },
-          {
-            "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
-            "status": "pending",
-            "conclusion": null
-          }
-        ]
+        "artifact_id": 15297808920,
+        "semantic_review": "pending C"
       }
     ],
     "art_shape_iou_improvement": {
@@ -154,5 +114,70 @@
     "D": 1992,
     "E": 1841
   },
-  "post_migration_productivity_rate": null
+  "post_migration_productivity_rate": null,
+  "current": {
+    "observed_at": "2026-11-29T07:07:37.874Z",
+    "canonical_revision": 16,
+    "canonical_sha": "f6eacf5d706dfa88e7b73afd35c569172f44e0ca",
+    "product_ci": {
+      "total": 6,
+      "success": 5,
+      "rate": 0.8333333333333334
+    },
+    "accepted_prs": 2,
+    "accepted_visible_prs": 0,
+    "visible_fraction": 0,
+    "scheduled_sample": {
+      "observations": [
+        {
+          "role": "A",
+          "run_id": "f6132a5c-43f0-8333-8b40-c13386a5f630",
+          "duration_seconds": 15.138,
+          "outcome": "INCOMPLETE_NO_WRITE",
+          "source": "recorded automation result and unchanged relevant lane; eligibility not independently established for E"
+        },
+        {
+          "role": "B",
+          "run_id": "b24c463a-6264-8331-ae45-32288dd124e9",
+          "duration_seconds": 24.468,
+          "outcome": "INCOMPLETE_NO_WRITE",
+          "source": "recorded automation result and unchanged relevant lane; eligibility not independently established for E"
+        },
+        {
+          "role": "C",
+          "run_id": "4b92ea40-8da4-8325-93c8-66081e59744b",
+          "duration_seconds": 19.975,
+          "outcome": "INCOMPLETE_NO_WRITE",
+          "source": "recorded automation result and unchanged relevant lane; eligibility not independently established for E"
+        },
+        {
+          "role": "E",
+          "run_id": "b8eb6859-bb50-832f-8975-a5de55195439",
+          "duration_seconds": 16.405,
+          "outcome": "INCOMPLETE_NO_WRITE",
+          "source": "recorded automation result and unchanged relevant lane; eligibility not independently established for E"
+        }
+      ],
+      "coverage": "latest four other agents only; no complete longitudinal denominator",
+      "observed_deliveries": 0,
+      "observed_runs": 4,
+      "eligible_productivity_rate": null
+    },
+    "manual_deliveries": [
+      {
+        "run_id": "A-manual-harness65",
+        "commit": "44bbf9fec56a57e1f667798c1a2331d32cc7a541",
+        "product_visible": false
+      }
+    ],
+    "candidate_qa": {
+      "run": 46231517135,
+      "artifact": 15297808920,
+      "conclusion": "success",
+      "semantic_review": "pending C",
+      "physical": false
+    },
+    "review_after": "2026-11-29T10:10:00Z",
+    "risk": "HIGH: repeated pre-claim stops; no new product build; physical gate unresolved"
+  }
 }
