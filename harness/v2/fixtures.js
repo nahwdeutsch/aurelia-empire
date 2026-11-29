@@ -76,6 +76,10 @@ function testEngine(E,F){
  test("D05_prototype_code_unknown",()=>E.diagnose_failure("__proto__").category==="UNKNOWN");
  test("C09_unknown_candidate_field",()=>throws(()=>E.save_checkpoint(cp({...good,secret:"not permitted"}),now),"UNSAFE_CHECKPOINT_DATA"));
  test("C10_oversized_actions",()=>throws(()=>E.save_checkpoint(cp({...good,actions:Array(21).fill("nextTurn")}),now),"UNSAFE_CHECKPOINT_DATA"));
+ test("A24_canonical_expires_utc",()=>a(edit(live,x=>x.state.lease={owner:"A",expires_utc:"2026-11-29T06:59:00Z"})).mode==="RECONCILE_OWN_LEASE");
+ test("A25_other_expired_utc_no_canonical_claim",()=>a(edit(()=>live("B"),x=>x.state.lease={owner:"A",expires_utc:"2026-11-29T06:59:00Z"})).mode==="INDEPENDENT");
+ test("A26_conflicting_expiry_rejected",()=>throws(()=>a(edit(live,x=>x.state.lease={owner:"A",expires_utc:now,expires:"2026-11-29T07:05:00Z"})),"INVALID_LEASE"));
+ test("A27_equivalent_expiry_aliases",()=>a(edit(live,x=>x.state.lease={owner:"A",expires_utc:now,expires_at:"2026-11-29T07:00:00+00:00"})).mode==="RECONCILE_OWN_LEASE");
  return {passed:results.filter(x=>x.status==="PASS").length,total:results.length,results};
 }
 

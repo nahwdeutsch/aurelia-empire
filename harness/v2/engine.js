@@ -9,7 +9,7 @@ const validId=x=>typeof x==="string"&&/^[A-Z0-9][A-Z0-9_-]{1,79}$/.test(x);
 const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 const specPath=x=>typeof x==="string"&&/^orchestration\/journal\/[A-Za-z0-9_-]+\.md$/.test(x);
 const requiredSteps=["Record project revision","Record exact upstream revision","Test source overlay","Apply source overlay","Build debug APK","Verify APK identity and signature"];
-function leaseInfo(l){if(l==null)return null;if(!isRole(l.owner)||!date(l.expires??l.expires_at))fail("INVALID_LEASE");return {owner:l.owner,expires:l.expires??l.expires_at,reconcile:true}}
+function leaseInfo(l){if(l==null)return null;if(!isRole(l.owner))fail("INVALID_LEASE");const expiry=["expires","expires_at","expires_utc"].filter(k=>Object.hasOwn(l,k)).map(k=>l[k]);if(!expiry.length||expiry.some(v=>!date(v))||new Set(expiry.map(v=>Date.parse(v))).size!==1)fail("INVALID_LEASE");return {owner:l.owner,expires:expiry[0],reconcile:true}}
 function checkSnapshot(x,now){
  if(!x||!isRole(x.role)||!date(now)||!x.refs||!["main","orchestration","product-direction",ROLES[x.role]].every(k=>sha(x.refs[k])))fail("INVALID_SNAPSHOT_REFS");
  const s=x.state,l=x.lane;
