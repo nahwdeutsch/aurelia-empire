@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 8,
+  "revision": 9,
   "cycle": 2,
   "phase": "F1_PREPARATION",
   "next_role": "A",
@@ -10,7 +10,11 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": 46216875889,
   "artifact_id": 15292013393,
-  "lease": null,
+  "lease": {
+    "owner": "A",
+    "token": "A-F1-cycle2-r9",
+    "expires_at": "2026-11-29T04:00:00Z"
+  },
   "pr": 1,
   "checks": {
     "build": "PASS_F1",
