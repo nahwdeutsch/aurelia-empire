@@ -1,0 +1,31 @@
+const {buildBrief}=require('./core.js');
+function testSuite(fn){
+  const H="1".repeat(40), M="2".repeat(40), B="3".repeat(40), repo="nahwdeutsch/aurelia-empire";
+  const refs={main:M,orchestration:H,"product-direction":H,"planning-lab":H,"engineering-lab":H,"qa-lab":H,"art-lab":H};
+  const lanes={};for(const [role,branch] of Object.entries({A:"planning-lab",B:"engineering-lab",C:"qa-lab",D:"product-direction",E:"art-lab"}))lanes[role]={role,branch,revision:0,tasks:{T:{role,status:"READY",lease:null,summary:"test",acceptance:["evidence"],depends_on:[]}}};
+  const input={refs,state:{schema:1,revision:16,item:"F2-MENU-001",next_role:"B",status:"READY_FOR_BUILD",paused:false,base_sha:M,upstream_sha:H,work_package:"orchestration/journal/F2-MENU-001.md",branch:"engineer/menu",lease:null,head_sha:null,pr:null,build_run_id:null},priority:{base_sha:M,observed_state_revision:14,valid_until:"2027-01-01T00:00:00Z"},lanes,spec:"actual spec fixture",pulls:[],runs:[],jobs:[],artifacts:[]};
+  const clone=()=>JSON.parse(JSON.stringify(input));
+  const now="2026-11-29T05:00:00Z";
+  const pass=(name,condition)=>{if(!condition)throw Error("FAIL "+name);results.push(name);};
+  const results=[];
+  let x=fn(clone(),now);pass("assignment_primary",x.assignments.B.mode==="CANONICAL");pass("independent_parallel",x.assignments.E.mode==="INDEPENDENT");pass("reject_missing_evidence",x.validation.status==="COMPLETION_REJECTED"&&x.validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  let v=clone();v.state.paused=true;pass("global_pause",Object.values(fn(v,now).assignments).every(a=>a.mode==="PAUSED"));
+  v=clone();v.state.lease={owner:"B",token:"must-not-leak",expires:"2026-11-29T06:00:00Z"};x=fn(v,now);pass("no_lease_theft",x.assignments.B.mode==="RECONCILE_OWN_LEASE");pass("no_token_leak",!JSON.stringify(x).includes("must-not-leak"));pass("parallel_during_lease",x.assignments.E.mode==="INDEPENDENT");
+  v=clone();v.lanes.E.tasks.T.depends_on=["MISSING"];pass("blocked_dependency",fn(v,now).assignments.E.mode==="NO_ELIGIBLE_TASK");
+  v=clone();v.priority.valid_until="2026-11-28T00:00:00Z";pass("stale_priority",fn(v,now).priority.fresh===false);
+  v=clone();v.state.work_package="../../private";let rejected=false;try{fn(v,now)}catch(e){rejected=true;}pass("reject_invalid_spec_path",rejected);
+  v=clone();v.state.head_sha=B;v.state.pr=3;v.state.build_run_id=99;v.state.status="BUILD_SUBMITTED";v.state.next_role="C";
+  v.pulls=[{number:3,state:"open",head:{sha:B,ref:"engineer/menu",repo:{full_name:repo}},base:{sha:M,ref:"main",repo:{full_name:repo}}}];
+  v.runs=[{id:99,head_sha:B,head_branch:"engineer/menu",event:"pull_request",path:".github/workflows/aurelia-f0.yml",head_repository:{full_name:repo},status:"completed",conclusion:"success"}];
+  x=fn(v,now);pass("green_ci_is_not_completion",x.validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  v.jobs=[{id:91,run_id:99,head_sha:B,status:"completed",conclusion:"success",steps:["Test source overlay","Build debug APK","Verify APK identity and signature"].map(name=>({name,status:"completed",conclusion:"success"}))}];
+  v.artifacts=[{id:92,name:"aurelia-f0-android",expired:false,size_in_bytes:100,digest:"sha256:"+"4".repeat(64),workflow_run:{id:99,head_sha:B}}];
+  x=fn(v,now);pass("exact_machine_evidence_for_C",x.validation.engineering_status==="READY_FOR_C_REVIEW");pass("no_automated_product_acceptance",x.validation.status==="COMPLETION_REJECTED"&&x.validation.remaining.includes("INDEPENDENT_RUNTIME"));
+  const stale=JSON.parse(JSON.stringify(v));stale.runs[0].head_sha=H;pass("reject_stale_run",fn(stale,now).validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  const other=JSON.parse(JSON.stringify(v));other.pulls[0].head.repo.full_name="other/repo";pass("reject_other_repo",fn(other,now).validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  const bad=JSON.parse(JSON.stringify(v));bad.artifacts[0].digest="";pass("reject_missing_digest",fn(bad,now).validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  const dup=JSON.parse(JSON.stringify(v));dup.artifacts.push({...dup.artifacts[0],id:93});pass("reject_ambiguous_artifact",fn(dup,now).validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  const old=JSON.parse(JSON.stringify(v));old.state.base_sha=H;pass("reject_stale_base",fn(old,now).validation.engineering_status==="ENGINEERING_EVIDENCE_INCOMPLETE");
+  return results;
+}
+const results=testSuite(buildBrief);console.log(JSON.stringify({passed:results.length,tests:results},null,2));
