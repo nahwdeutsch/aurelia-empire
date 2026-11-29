@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task_id": "HARNESS-FIXTURE-001",
+  "role": "B",
+  "revision": 0,
+  "status": "RUNNING",
+  "lease": {
+    "owner": "B",
+    "token": "qualification-68-2026-11-29T07:17:50.257Z",
+    "expires": "2026-11-29T07:26:50.261Z"
+  },
+  "scope": "SYNTHETIC_QUALIFICATION_ONLY"
+}

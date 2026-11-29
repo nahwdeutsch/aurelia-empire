@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+  "id": "HARNESS-FIXTURE-001",
+  "suite": "HUD_CONTRACT_FIXTURE_V1",
+  "criteria": [
+    "PALETTE",
+    "CONTRAST",
+    "ACTIONS",
+    "ANCHORS",
+    "ROLLBACK",
+    "SCOPE"
+  ],
+  "note": "No game source or actual APK changes. No product acceptance."
+}
