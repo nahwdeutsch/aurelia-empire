@@ -1,0 +1,3 @@
+# Manual C QA — F0
+
+Run 46213007315, artifact 15290492980. ZIP retrieved; extracted APK SHA256 matched bundled checksum locally. CI badging reports com.aurelia.empire, version 5.0.3, compile SDK 36. CI apksigner reports v1/v2 verification successful; META-INF v1 warnings present; no independent local apksigner available. Upstream SHA matches pinned commit. ADB reachable and original Unciv installed; AURELIA not installed. Device below battery threshold and unplugged; no install or gameplay tests attempted. BUILD_VERIFIED / DEVICE_UNVERIFIED. No PR pending or merged. Permit reversible F1 preparation only; F0 runtime remains a blocking gate for visual/gameplay approval.
