@@ -1,13 +1,17 @@
 {
   "schema": 1,
-  "revision": 0,
+  "revision": 1,
   "role": "A",
   "branch": "planning-lab",
   "tasks": {
     "HUD-PLAN-001": {
       "role": "A",
-      "status": "READY",
-      "lease": null,
+      "status": "RUNNING",
+      "lease": {
+        "owner": "A",
+        "token": "A-manual-harness65-2026-11-29T06:57:20.535Z",
+        "expires": "2026-11-29T07:06:20.535Z"
+      },
       "depends_on": [],
       "exclusive": [
         "planning-lab:studio/proposals"
