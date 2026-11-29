@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "deadline_utc": "2026-12-02T04:00:00Z",
+  "integration": {
+    "branch": "orchestration",
+    "path": "orchestration/state.json",
+    "current_at_seed": "F2-MENU-001",
+    "note": "Read live canonical state, this is a seed not a duplicate authority."
+  },
+  "lanes": [
+    {
+      "role": "A",
+      "branch": "planning-lab",
+      "task": "HUD-PLAN-001"
+    },
+    {
+      "role": "B",
+      "branch": "engineering-lab",
+      "task": "HUD-TEST-PREP-001"
+    },
+    {
+      "role": "C",
+      "branch": "qa-lab",
+      "task": "F0-DEVICE-001"
+    },
+    {
+      "role": "E",
+      "branch": "art-lab",
+      "task": "TERRAIN-ALIGN-001"
+    },
+    {
+      "role": "D",
+      "branch": "product-direction",
+      "task": "M1 scorecard / priority / recovery"
+    }
+  ],
+  "future": [
+    {
+      "id": "F2-HUD-001",
+      "gate": "G3",
+      "depends_on": [
+        "F2-MENU-001",
+        "HUD-PLAN-001"
+      ]
+    },
+    {
+      "id": "F2-TERRAIN-001",
+      "gate": "G4",
+      "depends_on": [
+        "TERRAIN-ALIGN-001"
+      ]
+    },
+    {
+      "id": "F2-RUNTIME-001",
+      "gate": "G5",
+      "depends_on": [
+        "F0-DEVICE-001",
+        "F2-HUD-001",
+        "F2-TERRAIN-001"
+      ]
+    }
+  ],
+  "policy": "Future proposals not authorized for merge; C gates unchanged."
+}

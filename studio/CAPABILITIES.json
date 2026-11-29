@@ -1,0 +1,35 @@
+{
+  "github_cas": {
+    "status": "VERIFIED",
+    "evidence": "orchestration CAS probe and successful ref updates"
+  },
+  "github_actions": {
+    "status": "VERIFIED",
+    "evidence": [
+      46213007315,
+      46222972637
+    ]
+  },
+  "android_adb": {
+    "status": "PARTIAL",
+    "evidence": "C journal: connected, Xiaomi input restriction; background install unverified"
+  },
+  "cloud_emulator": {
+    "status": "PILOT_IN_PROGRESS",
+    "run_id": 46229720611
+  },
+  "art_generation": {
+    "status": "VERIFIED_CANDIDATES_ONLY",
+    "run_id": 46229643875,
+    "artifact_id": 15297517549
+  },
+  "screenshot_diff": {
+    "status": "UNIT_TESTED",
+    "run_id": 46229643875
+  },
+  "limits": {
+    "paid_services": false,
+    "kaggle_gpu_minutes": 0,
+    "max_active_ci": 1
+  }
+}

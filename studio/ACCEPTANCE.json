@@ -1,0 +1,22 @@
+{
+  "milestone": "M1",
+  "source": "strategy/M1_DEADLINE.md",
+  "mandatory": [
+    "G1 reproducible verified APK + install alongside original",
+    "G2 actual menu redesign",
+    "G3 actual HUD",
+    "G4 five integrated terrain categories",
+    "G5 physical Android gameplay, 10 turns and save/reload"
+  ],
+  "emulator_scope": "supplementary launch/relaunch only",
+  "golden_scenarios": [
+    "first-launch",
+    "main-menu",
+    "new-game",
+    "fixed-seed-world",
+    "city",
+    "research"
+  ],
+  "approved_goldens": [],
+  "note": "C verifies actual game evidence; never auto-approve."
+}

@@ -1,0 +1,19 @@
+{
+  "as_of": "migration snapshot, not canonical",
+  "observed_revision": 16,
+  "canonical_item": "F2-MENU-001",
+  "next_role": "B",
+  "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+  "accepted_prs": [
+    1,
+    2
+  ],
+  "f0": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
+  "studio_pilot": {
+    "run": 46229720611,
+    "status": "IN_PROGRESS",
+    "first_run": 46229643875,
+    "first_run_result": "tests and art passed; artifact layout failed; corrected"
+  },
+  "evidence": "Read live canonical ref and GitHub Actions before any decision."
+}

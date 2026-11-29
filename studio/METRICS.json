@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source": "observed six product CI runs before V5 pilot; not agent run count",
+  "baseline": {
+    "product_ci_total": 6,
+    "product_ci_success": 5,
+    "product_ci_success_rate": 0.8333333333333334,
+    "accepted_prs": 2,
+    "accepted_visible_prs": 0,
+    "eligible_agent_runs": null,
+    "productive_agent_runs": null,
+    "productive_rate": null,
+    "lead_time": null
+  },
+  "targets": {
+    "productive_rate": 0.8,
+    "product_ci_success_rate": 0.9,
+    "visible_fraction": 0.7,
+    "duplicate_ci": 0,
+    "undocumented_changes": 0
+  },
+  "note": "D updates from distinct measured events, separate product CI and V5 pilot."
+}

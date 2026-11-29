@@ -1,0 +1,25 @@
+{
+  "required": [
+    "run_id",
+    "role",
+    "task_id",
+    "eligible",
+    "outcome",
+    "product_visible",
+    "evidence"
+  ],
+  "outcomes": [
+    "DELIVERED",
+    "WAITING",
+    "BLOCKED",
+    "FAILED",
+    "SKIPPED"
+  ],
+  "optional": [
+    "blocker",
+    "elapsed_seconds",
+    "started_utc",
+    "finished_utc"
+  ],
+  "constraints": "unique run_id, evidence required for DELIVERED, no secrets, do not fabricate durations"
+}

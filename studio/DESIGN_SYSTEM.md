@@ -1,0 +1,2 @@
+# AURELIA visual contract
+Landscape-first; navy #142334, slate #26384A, gold #D8B675, ivory #F3EBDD. Clear primary play/continue/next turn, secondary actions visible, preserve localized labels and callbacks. Text contrast target >=4.5:1 normal. Use 16:9 and 20:9 layouts, portrait scroll fallback. Five distinct terrain types; exact source dimensions, alpha, alignment, original art with provenance. No mockups as runtime evidence. Keep performance targets 30 FPS and <1 GiB RAM as targets, not claims.
