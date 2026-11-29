@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "cycle": 1,
+  "phase": "F0_RUNTIME",
+  "next_role": "C",
+  "status": "QA_READY",
+  "item": "F0-RUNTIME-001",
+  "base_sha": "b4164be48fd85d520c8f057346fd4a2c00482ac8",
+  "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+  "build_run_id": 46213007315,
+  "artifact_id": 15290492980,
+  "lease": null,
+  "pr": null,
+  "checks": {
+    "build": "PASS",
+    "device": "PENDING"
+  },
+  "blockers": [],
+  "budget": {
+    "kaggle_gpu_minutes": 0,
+    "paid_services": false,
+    "active_ci_builds_max": 1
+  },
+  "handoff": "Verify the existing F0 APK artifact on Android before accepting baseline. No PR to merge for F0.",
+  "paused": false
+}
