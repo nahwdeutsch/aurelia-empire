@@ -1,20 +1,16 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "cycle": 1,
   "phase": "F1_PREPARATION",
-  "next_role": "A",
-  "status": "PLAN_READY",
-  "item": "F0-RUNTIME-001",
-  "base_sha": "b4164be48fd85d520c8f057346fd4a2c00482ac8",
+  "next_role": "B",
+  "status": "READY_FOR_BUILD",
+  "item": "F1-CI-001",
+  "base_sha": "795786c837b822046a910eaee0bc1c116d902b1d",
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
-  "build_run_id": 46213007315,
-  "artifact_id": 15290492980,
-  "lease": {
-    "owner": "A",
-    "token": "A-manual-F1-001-r3",
-    "expires_at": "2026-11-29T04:00:00Z"
-  },
+  "build_run_id": null,
+  "artifact_id": null,
+  "lease": null,
   "pr": null,
   "checks": {
     "build": "PASS",
@@ -32,7 +28,15 @@
     "paid_services": false,
     "active_ci_builds_max": 1
   },
-  "handoff": "A may prepare one reversible F1 infrastructure item only (pin upstream, reproducible patches, stable test signing, or regression checks). Do not declare F0 runtime passed. C must retry F0 on eligible device before approving visual/gameplay changes.",
+  "handoff": "B: implement F1-CI-001 in isolated branch, open PR and submit exact-head CI evidence. F0 device still pending; no visual/gameplay changes.",
   "paused": false,
-  "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED"
+  "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
+  "f0_build_run_id": 46213007315,
+  "f0_artifact_id": 15290492980,
+  "work_package": "orchestration/journal/F1-CI-001.md",
+  "cadence": {
+    "A": 20,
+    "B": 40,
+    "C": 0
+  }
 }
