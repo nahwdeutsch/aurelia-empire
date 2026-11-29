@@ -39,6 +39,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh api repos/nahwdeutsch/aurelia-empire/actions/artifacts/15290492980 > /tmp/aurelia-artifact.json
+          python3 -c 'import json; d=json.load(open("/tmp/aurelia-artifact.json")); assert d["workflow_run"]["head_sha"]=="b4164be48fd85d520c8f057346fd4a2c00482ac8" and d["workflow_run"]["id"]==46213007315 and d["digest"]=="sha256:a08909e0227a51bd5f7c38ce91025f059b48a35c67650ec586953b00d2a08290" and not d["expired"]'
           gh api repos/nahwdeutsch/aurelia-empire/actions/artifacts/15290492980/zip > /tmp/aurelia-baseline.zip
           python3 studio/verify_baseline.py /tmp/aurelia-baseline.zip baseline
           mkdir -p studio-out/qa
@@ -60,11 +62,7 @@ jobs:
           emulator-boot-timeout: 360
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: |
-            BUILD_TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
-            "$BUILD_TOOLS/apksigner" verify --verbose baseline/AURELIA-F0-debug.apk
-            "$BUILD_TOOLS/aapt" dump badging baseline/AURELIA-F0-debug.apk | grep "package: name='com.aurelia.empire'"
-            python3 studio/qa_smoke.py baseline/AURELIA-F0-debug.apk
+          script: bash studio/run_emulator_smoke.sh
       - name: Upload qualification evidence (including failure)
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

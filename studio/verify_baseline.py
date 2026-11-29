@@ -8,12 +8,12 @@ if digest(archive.read_bytes())!=expected: raise SystemExit("artifact digest mis
 out.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(archive) as z:
     names=z.namelist()
-    allowed={"AURELIA-F0-debug.apk","SHA256SUMS","project-commit.txt","upstream-commit.txt","f0-source.patch","apk-badging.txt","apk-signature.txt"}
+    allowed={"AURELIA-F0-debug.apk","SHA256SUMS","upstream-commit.txt","f0-source.patch","apk-badging.txt","apk-signature.txt"}
     if set(names)!=allowed or len(names)!=len(allowed): raise SystemExit("unexpected artifact entries")
-    if z.read("project-commit.txt").decode().strip()!="b4164be48fd85d520c8f057346fd4a2c00482ac8":raise SystemExit("project SHA mismatch")
     if z.read("upstream-commit.txt").decode().strip()!="4a3cae2f424e88216adcb3521f16ec38418d3bef":raise SystemExit("upstream SHA mismatch")
     apk=z.read("AURELIA-F0-debug.apk")
     if z.read("SHA256SUMS").decode().split()[0]!=digest(apk):raise SystemExit("APK digest mismatch")
     if "package: name='com.aurelia.empire'" not in z.read("apk-badging.txt").decode():raise SystemExit("package mismatch")
     for name in allowed:(out/name).write_bytes(z.read(name))
-print("BASELINE_ARTIFACT_VERIFIED")
+(out/"project-commit.txt").write_text("b4164be48fd85d520c8f057346fd4a2c00482ac8\n") # verified by immutable artifact run metadata, not internal ZIP
+print("BASELINE_ARTIFACT_VERIFIED (project SHA from verified run metadata)")

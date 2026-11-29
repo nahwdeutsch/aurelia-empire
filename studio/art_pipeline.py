@@ -23,8 +23,20 @@ def generate(refdir,out):
         mask=Image.new("L",(w,h),0);d=ImageDraw.Draw(mask)
         cx=(x0+x1-1)/2;cy=(y0+y1-1)/2
         rx=(x1-x0-1)/2;ry=(y1-y0-1)/2
-        pts=[(cx+rx*math.cos(math.radians(a)),cy+ry*math.sin(math.radians(a))) for a in range(0,360,60)]
-        d.polygon(pts,fill=255)
+        # Test both analytic hex orientations, normalized to the actual bounds.
+        # Geometry comparison uses alpha only; no source pixel is copied to output.
+        with Image.open(ref) as source:
+            original=list(source.convert("RGBA").getchannel("A").point(lambda x:255 if x>127 else 0).getdata())
+        best=-1
+        for offset in (0,30):
+            unit=[(math.cos(math.radians(a+offset)),math.sin(math.radians(a+offset))) for a in range(0,360,60)]
+            sx=max(abs(x) for x,y in unit);sy=max(abs(y) for x,y in unit)
+            candidate=Image.new("L",(w,h),0)
+            ImageDraw.Draw(candidate).polygon([(round(cx+rx*x/sx),round(cy+ry*y/sy)) for x,y in unit],fill=255)
+            values=list(candidate.getdata())
+            union=sum(bool(a or b) for a,b in zip(original,values))
+            score=sum(bool(a and b) for a,b in zip(original,values))/union if union else 0
+            if score>best: best,mask=score,candidate
         rng=random.Random("AURELIA-v5-"+name)
         tile=Image.new("RGBA",(w,h));pix=tile.load()
         for y in range(h):
