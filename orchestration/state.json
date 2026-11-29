@@ -1,29 +1,25 @@
 {
   "schema": 1,
-  "revision": 7,
-  "cycle": 1,
+  "revision": 8,
+  "cycle": 2,
   "phase": "F1_PREPARATION",
-  "next_role": "C",
-  "status": "BUILD_SUBMITTED",
+  "next_role": "A",
+  "status": "PLAN_READY",
   "item": "F1-CI-001",
   "base_sha": "795786c837b822046a910eaee0bc1c116d902b1d",
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": 46216875889,
-  "artifact_id": null,
-  "lease": {
-    "owner": "C",
-    "token": "C-F1-CI-001-r7",
-    "expires_at": "2026-11-29T04:30:00Z"
-  },
+  "artifact_id": 15292013393,
+  "lease": null,
   "pr": 1,
   "checks": {
-    "build": "PENDING_F1",
+    "build": "PASS_F1",
     "artifact_download": "PASS",
     "sha256": "PASS_LOCAL",
     "signature": "PASS_CI_V2",
     "package": "PASS_CI",
     "device": "PENDING_LOW_BATTERY",
-    "overlay_tests": "PENDING_CI"
+    "overlay_tests": "PASS_CI"
   },
   "blockers": [
     "F0 device test deferred: battery below minimum threshold and not charging."
@@ -33,7 +29,7 @@
     "paid_services": false,
     "active_ci_builds_max": 1
   },
-  "handoff": "C: PR #1 created. Check pull_request run for exact head SHA; if not yet visible, wait/reconcile before any retry. No merge until tests and artifact pass. F0 runtime still pending.",
+  "handoff": "F1-CI-001 accepted and merged. F0 runtime still unverified; A may select reversible F1 signing or regression infrastructure only. Check post-merge CI before launching another build. C must retry F0 device gate before visual/gameplay acceptance.",
   "paused": false,
   "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
   "f0_build_run_id": 46213007315,
@@ -45,5 +41,6 @@
     "C": 0
   },
   "branch": "engineer/f1-ci-001",
-  "head_sha": "e5757f22adeeffaf6891f24a96e65ab79fea1146"
+  "head_sha": "e5757f22adeeffaf6891f24a96e65ab79fea1146",
+  "merge_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d"
 }
