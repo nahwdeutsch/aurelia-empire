@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "role": "E",
+  "branch": "art-lab",
+  "tasks": {
+    "TERRAIN-ALIGN-001": {
+      "role": "E",
+      "status": "READY",
+      "lease": null,
+      "depends_on": [],
+      "exclusive": [
+        "art-lab:assets/candidates"
+      ],
+      "summary": "Inspect actual terrain geometry and candidate artifact, improve five tile assets and validate dimensions/alpha/shape; produce source-ready package, not mockup.",
+      "acceptance": [
+        "manifest + real source/generator",
+        "preview and SHA",
+        "alignment and integration instructions"
+      ],
+      "evidence": [],
+      "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+      "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea"
+    }
+  }
+}
