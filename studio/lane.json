@@ -1,13 +1,17 @@
 {
   "schema": 1,
-  "revision": 0,
+  "revision": 1,
   "role": "E",
   "branch": "art-lab",
   "tasks": {
     "TERRAIN-ALIGN-001": {
       "role": "E",
-      "status": "READY",
-      "lease": null,
+      "status": "IN_PROGRESS",
+      "lease": {
+        "owner": "E",
+        "token": "E-terrain-20261129T082943Z",
+        "expires_utc": "2026-11-29T08:39:43Z"
+      },
       "depends_on": [],
       "exclusive": [
         "art-lab:assets/candidates"
