@@ -1,0 +1,374 @@
+{
+  "name": "Studio Harness V2 — MCP Gateway DRAFT",
+  "active": false,
+  "nodes": [
+    {
+      "id": "b62f938b-c262-4af6-a559-e53b33190c60",
+      "name": "Qualification MCP Server",
+      "type": "@n8n/n8n-nodes-langchain.mcpTrigger",
+      "typeVersion": 2.1,
+      "position": [
+        256,
+        112
+      ],
+      "parameters": {
+        "authentication": "n8nOAuth2",
+        "requireExecuteAccess": true,
+        "trustedSource": "n8n-internal",
+        "includeUserInOutput": false,
+        "path": "studio-harness-v2-qualification",
+        "instructions": "Qualification only. GitHub is authoritative; never write production, never claim a lease from these results. No paid services, no arbitrary code, no product acceptance."
+      },
+      "webhookId": "5eb577a6-d58a-4bb4-aa41-88a93ee10d96"
+    },
+    {
+      "id": "39b61e50-f735-4423-95c5-6012b39e7abe",
+      "name": "get_assignment",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        336
+      ],
+      "parameters": {
+        "description": "Read pinned current role assignment; advisory only; fresh GitHub CAS required before writes.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "4T1onma0KCJsSU2d"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "get_assignment",
+            "role": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('role', 'One of A, B, C, D, E. No other value.') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "f7ca7eb1-7483-43fd-9965-ec99c6548539",
+      "name": "get_remaining_checks",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        128,
+        336
+      ],
+      "parameters": {
+        "description": "Read exact candidate PR and CI evidence and missing checks; no product acceptance.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "4T1onma0KCJsSU2d"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "get_remaining_checks",
+            "role": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('role', 'One of A, B, C, D, E. No other value.') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0d79c4e7-bf76-4d77-87c4-9c54b924816b",
+      "name": "validate_completion",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        336
+      ],
+      "parameters": {
+        "description": "Reject production completion until independent C review; inspect actual exact-head evidence.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "4T1onma0KCJsSU2d"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "validate_completion",
+            "role": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('role', 'One of A, B, C, D, E. No other value.') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "4960037b-3133-4346-b7f6-2402c3d89042",
+      "name": "run_acceptance_tests",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        336
+      ],
+      "parameters": {
+        "description": "Execute fixed synthetic HUD contract test suite only. No shell, CI dispatch or arbitrary code.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "5Isi79q6r1otreYe"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "run_acceptance_tests",
+            "payload": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('payload', 'Structured run_acceptance_tests qualification payload; never include credentials.', 'json') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cc7f2fc3-2234-4bf5-a968-fc2cc6d0862c",
+      "name": "diagnose_failure",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        512,
+        336
+      ],
+      "parameters": {
+        "description": "Classify fixed error codes and list failed test identifiers; no external calls.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "5Isi79q6r1otreYe"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "diagnose_failure",
+            "payload": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('payload', 'Structured diagnose_failure qualification payload; never include credentials.', 'json') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "eb3f324e-458e-4f5b-a01f-e792a24b438a",
+      "name": "save_checkpoint",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        640,
+        336
+      ],
+      "parameters": {
+        "description": "Prepare qualification-branch CAS intent ONLY; never persists itself. Separate verified GitHub connector CAS required.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "5Isi79q6r1otreYe"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "operation": "save_checkpoint",
+            "payload": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('payload', 'Structured save_checkpoint qualification payload; never include credentials.', 'json') }}"
+          },
+          "schema": [
+            {
+              "id": "operation",
+              "displayName": "operation",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "payload",
+              "displayName": "payload",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "object",
+              "canBeUsedToMatch": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "connections": {
+    "get_assignment": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "get_remaining_checks": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validate_completion": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "run_acceptance_tests": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "diagnose_failure": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save_checkpoint": {
+      "ai_tool": [
+        [
+          {
+            "node": "Qualification MCP Server",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  },
+  "nodeGroups": []
+}

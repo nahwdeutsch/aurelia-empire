@@ -1,0 +1,382 @@
+{
+  "schema": 2,
+  "scope": "DESIGN_AND_ISOLATED_QUALIFICATION_ONLY",
+  "observed_utc": "2026-11-29T07:31:36.118Z",
+  "engine_commit": "0e83b7f5933d0ae82e86f292f697a864067dadcd",
+  "workflows": [
+    {
+      "key": "fast",
+      "id": "4T1onma0KCJsSU2d",
+      "version": "1a21c64f-fc23-4974-8df8-7e5713ce78ab",
+      "active": false,
+      "nodes": 9
+    },
+    {
+      "key": "regression",
+      "id": "MlV9bNiR9L9rpPU9",
+      "version": "176ff44b-6b0f-4bbc-8426-3b648b8a64f7",
+      "active": false,
+      "nodes": 2
+    },
+    {
+      "key": "tools",
+      "id": "5Isi79q6r1otreYe",
+      "version": "a7d7b382-0e7b-4284-8996-60e45cc11af0",
+      "active": false,
+      "nodes": 3
+    },
+    {
+      "key": "gateway",
+      "id": "1WcMz0G4JOU1U7KZ",
+      "version": "b8503a23-77f4-4610-ab99-ef2af2ece654",
+      "active": false,
+      "nodes": 7
+    }
+  ],
+  "speed": {
+    "v1_ms": 25582,
+    "v2_live_runs": [
+      {
+        "id": "68",
+        "ms": 2501,
+        "version": "2.1"
+      },
+      {
+        "id": "71",
+        "ms": 3179,
+        "version": "2.1"
+      },
+      {
+        "id": "72",
+        "ms": 4673,
+        "version": "2.2"
+      },
+      {
+        "id": "81",
+        "ms": 2659,
+        "version": "2.2"
+      }
+    ],
+    "median_ms": 2919,
+    "maximum_ms": 4673,
+    "scope": "Live no-candidate canonical B path; not a full CI evidence benchmark; n=4."
+  },
+  "regression": {
+    "execution": "73",
+    "passed": 62,
+    "total": 62,
+    "results": [
+      {
+        "id": "A01_independent",
+        "status": "PASS"
+      },
+      {
+        "id": "A02_canonical_B",
+        "status": "PASS"
+      },
+      {
+        "id": "A03_owner_pause",
+        "status": "PASS"
+      },
+      {
+        "id": "A04_own_lease_reconcile",
+        "status": "PASS"
+      },
+      {
+        "id": "A05_other_lease_independent",
+        "status": "PASS"
+      },
+      {
+        "id": "A06_expired_no_steal",
+        "status": "PASS"
+      },
+      {
+        "id": "A07_lane_lease_precedence",
+        "status": "PASS"
+      },
+      {
+        "id": "A08_done_no_task",
+        "status": "PASS"
+      },
+      {
+        "id": "A09_stale_priority",
+        "status": "PASS"
+      },
+      {
+        "id": "A10_future_priority",
+        "status": "PASS"
+      },
+      {
+        "id": "A11_missing_GitHub",
+        "status": "PASS"
+      },
+      {
+        "id": "A12_path_traversal",
+        "status": "PASS"
+      },
+      {
+        "id": "A13_wrong_role",
+        "status": "PASS"
+      },
+      {
+        "id": "A14_unknown_dependency",
+        "status": "PASS"
+      },
+      {
+        "id": "A15_cycle",
+        "status": "PASS"
+      },
+      {
+        "id": "A16_pending_dependency",
+        "status": "PASS"
+      },
+      {
+        "id": "A17_no_secret_token",
+        "status": "PASS"
+      },
+      {
+        "id": "A18_inconsistent_lease",
+        "status": "PASS"
+      },
+      {
+        "id": "A19_missing_done_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "A20_invalid_lease",
+        "status": "PASS"
+      },
+      {
+        "id": "V01_missing_CI",
+        "status": "PASS"
+      },
+      {
+        "id": "V02_good_exact_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "V03_stale_head",
+        "status": "PASS"
+      },
+      {
+        "id": "V04_wrong_repo",
+        "status": "PASS"
+      },
+      {
+        "id": "V05_stale_base",
+        "status": "PASS"
+      },
+      {
+        "id": "V06_PR_base",
+        "status": "PASS"
+      },
+      {
+        "id": "V07_wrong_workflow",
+        "status": "PASS"
+      },
+      {
+        "id": "V08_failed_CI",
+        "status": "PASS"
+      },
+      {
+        "id": "V09_pending_CI",
+        "status": "PASS"
+      },
+      {
+        "id": "V10_missing_step",
+        "status": "PASS"
+      },
+      {
+        "id": "V11_wrong_attempt",
+        "status": "PASS"
+      },
+      {
+        "id": "V12_wrong_artifact_head",
+        "status": "PASS"
+      },
+      {
+        "id": "V13_missing_digest",
+        "status": "PASS"
+      },
+      {
+        "id": "V14_duplicate_artifact",
+        "status": "PASS"
+      },
+      {
+        "id": "V15_expired_artifact",
+        "status": "PASS"
+      },
+      {
+        "id": "V16_forged_product_acceptance",
+        "status": "PASS"
+      },
+      {
+        "id": "V17_pause_blocks_handoff",
+        "status": "PASS"
+      },
+      {
+        "id": "V18_wrong_run_repo",
+        "status": "PASS"
+      },
+      {
+        "id": "T01_actual_fixed_suite",
+        "status": "PASS"
+      },
+      {
+        "id": "T02_negative_fixture",
+        "status": "PASS"
+      },
+      {
+        "id": "T03_bad_contrast",
+        "status": "PASS"
+      },
+      {
+        "id": "T04_no_arbitrary_command",
+        "status": "PASS"
+      },
+      {
+        "id": "T05_fix_retest",
+        "status": "PASS"
+      },
+      {
+        "id": "T06_fake_pass_ignored",
+        "status": "PASS"
+      },
+      {
+        "id": "D01_github_outage",
+        "status": "PASS"
+      },
+      {
+        "id": "D02_n8n_outage",
+        "status": "PASS"
+      },
+      {
+        "id": "D03_failed_checks",
+        "status": "PASS"
+      },
+      {
+        "id": "D04_unknown_fail_closed",
+        "status": "PASS"
+      },
+      {
+        "id": "C01_prepare_not_persist",
+        "status": "PASS"
+      },
+      {
+        "id": "C02_stale_CAS",
+        "status": "PASS"
+      },
+      {
+        "id": "C03_production_write_denied",
+        "status": "PASS"
+      },
+      {
+        "id": "C04_wrong_token",
+        "status": "PASS"
+      },
+      {
+        "id": "C05_expired_lease",
+        "status": "PASS"
+      },
+      {
+        "id": "C06_resume_failed",
+        "status": "PASS"
+      },
+      {
+        "id": "C07_no_fake_evidence",
+        "status": "PASS"
+      },
+      {
+        "id": "C08_oversized_lease",
+        "status": "PASS"
+      },
+      {
+        "id": "A21_prototype_role_rejected",
+        "status": "PASS"
+      },
+      {
+        "id": "A22_canonical_claim_ref",
+        "status": "PASS"
+      },
+      {
+        "id": "A23_independent_claim_ref",
+        "status": "PASS"
+      },
+      {
+        "id": "D05_prototype_code_unknown",
+        "status": "PASS"
+      },
+      {
+        "id": "C09_unknown_candidate_field",
+        "status": "PASS"
+      },
+      {
+        "id": "C10_oversized_actions",
+        "status": "PASS"
+      }
+    ]
+  },
+  "workflow_integration": [
+    {
+      "id": "75",
+      "case": "A independent",
+      "passed": true
+    },
+    {
+      "id": "76",
+      "case": "C green simulated exact evidence; product completion rejected",
+      "passed": true
+    },
+    {
+      "id": "77",
+      "case": "simulated GitHub 503 fail closed",
+      "passed": true
+    },
+    {
+      "id": "78",
+      "case": "simulated missing state fail closed",
+      "passed": true
+    },
+    {
+      "id": "79",
+      "case": "simulated spec 404 fail closed",
+      "passed": true
+    },
+    {
+      "id": "80",
+      "case": "invalid role fail closed",
+      "passed": true
+    }
+  ],
+  "checkpoint": {
+    "scope": "synthetic fixture only",
+    "failing_execution": "69",
+    "failing_commit": "ad6dee49a6a75d1e6a0ce414e538f0be12e1c4a3",
+    "stale_sibling_ref_update_rejected": true,
+    "readback": true,
+    "resume_execution": "70",
+    "resume_commit": "472710698bc3c0ac30cd1044f0252ffc20dead81",
+    "before": 5,
+    "after": 6,
+    "total": 6,
+    "lease_released": true,
+    "persistence_transport": "Existing GitHub connector, expected-head non-force CAS; not automatic n8n persistence."
+  },
+  "safety": {
+    "v1_version_unchanged": true,
+    "all_four_v2_workflows_unpublished": true,
+    "no_new_credentials": true,
+    "no_product_CI_dispatch": true,
+    "agent_schedules_changed_by_this_qualification": false,
+    "main_or_canonical_writes_by_this_qualification": false
+  },
+  "limits": [
+    "No native authenticated MCP tools/list or tools/call handshake; gateway remains draft.",
+    "run_acceptance_tests runs the fixed synthetic contract, not production APK build/tests.",
+    "save_checkpoint returns intent; actual sandbox persistence verified through existing GitHub connector, not n8n direct write.",
+    "Outages injected with pin data; not a real disruption.",
+    "No scheduled independent session test, no stage-4 A/B/C full product cycle.",
+    "No statistically meaningful p95 from four live measurements; full CI path simulated only.",
+    "No overall readiness percentage asserted; safety gates mandatory."
+  ]
+}
