@@ -1,0 +1,24 @@
+{
+  "run_id": "A-manual-harness65",
+  "role": "A",
+  "task_id": "HUD-PLAN-001",
+  "eligible": true,
+  "outcome": "DELIVERED",
+  "product_visible": false,
+  "harness_mode": "PENDING",
+  "execution_id": "65",
+  "harness_duration_seconds": null,
+  "observed_canonical_revision": 16,
+  "completed_acceptance": [
+    "pinned upstream Kotlin paths",
+    "acceptance and rollback",
+    "base SHA and menu dependency"
+  ],
+  "remaining_acceptance": [],
+  "stop_reason": "ROLE_OBJECTIVE_COMPLETED",
+  "evidence": [
+    "studio/proposals/HUD-PLAN-001.md",
+    "studio/proposals/HUD-PLAN-001.contract.json"
+  ],
+  "notes": "One Harness status check returned running; used V5 independently. No claim of scheduled connector availability, no CI or device action. Future B/C acceptance remains pending. D priority stale."
+}

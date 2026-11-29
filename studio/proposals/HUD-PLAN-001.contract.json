@@ -1,0 +1,178 @@
+{
+  "schema": 1,
+  "proposal_id": "HUD-PLAN-001",
+  "proposed_package": "F2-HUD-001",
+  "state": "SPEC_ONLY",
+  "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+  "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+  "canonical_revision": 16,
+  "canonical_item": "F2-MENU-001",
+  "priority_ref": "a3971381b49ed30ad34295d9d48c9e3b48a9f6ef",
+  "priority_status": "STALE_REQUIRES_D_RECONCILIATION",
+  "depends_on": [
+    "F2-MENU-001",
+    "current D priority and exact base reconciliation",
+    "C F0 runtime gate before merge"
+  ],
+  "sources": [
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/topbar/WorldScreenTopBar.kt",
+      "blob": "ad31f71da1be9c901e18881ec630472f10d29584",
+      "lines": "84–98, 100–168",
+      "scope": "palette only; retain adaptive layout"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/topbar/WorldScreenTopBarStats.kt",
+      "blob": "e09eafeb462545af042b71c44db0783e07057b08",
+      "lines": "28–44, 60–123, 129–156",
+      "scope": "stat label colors, preserve numbers and clicks"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/topbar/WorldScreenTopBarResources.kt",
+      "blob": "561a859b37fa6d0673b34b931079f08d3dbf6c4b",
+      "lines": "30–62, 81–115",
+      "scope": "read-only reference; preserve strategic resource filtering and scaling"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/status/NextTurnButton.kt",
+      "blob": "c1395a999c6cfe499f2742e1425448abab3d2aec",
+      "lines": "23–38, 40–87",
+      "scope": "primary action visual hierarchy only"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/unit/UnitTable.kt",
+      "blob": "f7efaf4ee3398db259003ac54bceb65e47c07e53",
+      "lines": "35–75, 96–139, 145–209",
+      "scope": "selected unit/city card appearance; preserve presenters and hit areas"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/WorldScreen.kt",
+      "blob": "d938a5c5b49c33b7b75bdd96b3d6ac9b7a17e062",
+      "lines": "419–503, 733–749, 776–794",
+      "scope": "read-only reference; retain update and adaptive positioning"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/status/StatusButtons.kt",
+      "blob": "072d311e9e57e69dda71adec69b57b9e6a834d1f",
+      "lines": "6–49",
+      "scope": "read-only reference; horizontal and vertical wrap"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/status/NextTurnAction.kt",
+      "blob": "9b926bd9b60218f0efe72527a0221f30a83c6f96",
+      "lines": "enum NextTurnAction",
+      "scope": "read-only reference; preserve all actions and semantic colors"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/unit/presenter/CityPresenter.kt",
+      "blob": "165b93194a6354bbea40f9b20d38c7d47fbad825",
+      "lines": "13–66",
+      "scope": "read-only reference; selected city content"
+    },
+    {
+      "path": "core/src/com/unciv/ui/screens/worldscreen/unit/presenter/UnitPresenter.kt",
+      "blob": "0fd1e755ab68df6ce0d1bb0286dccc4b0612ce1e",
+      "lines": "25–51, 66–123, 128–174",
+      "scope": "read-only reference; selection and unit data"
+    },
+    {
+      "path": "core/src/com/unciv/models/skins/SkinStrings.kt",
+      "blob": "6640320e663229b3f97f2bcb86b2ced78d118bc0",
+      "lines": "50–57, 101–109",
+      "scope": "skin tint/alpha overrides explicit default tint; measure actual result"
+    },
+    {
+      "path": "core/src/com/unciv/ui/components/widgets/ScalingTableWrapper.kt",
+      "blob": "cfb3c7770f5b37c0c07e1150683095b537214713",
+      "lines": "15–88",
+      "scope": "minimum scale .5; no unconditional padding increase"
+    },
+    {
+      "path": "core/src/com/unciv/ui/images/IconTextButton.kt",
+      "blob": "5a7a8921a37053284b6d2e8322f1d3ae5eca314f",
+      "lines": "22–49",
+      "scope": "base Button uses shared skin; do not mutate global style"
+    }
+  ],
+  "acceptance": [
+    {
+      "id": "HUD-01",
+      "owner": "B",
+      "criterion": "Exact reproducible overlay on pinned source; preflight every file and anchor, UTF-8/BOM preservation; fixture covers missing/duplicate anchor, wrong upstream and repeat apply; no partial mutation; existing F0/menu tests remain green.",
+      "evidence": "Overlay tests and exact-head CI logs",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-02",
+      "owner": "B",
+      "criterion": "Top stats/resource bar visibly redesigned with navy/slate, gold, ivory and readable semantic accents; no data/callback/filter logic changes.",
+      "evidence": "Source diff; actual screenshots reserved for C",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-03",
+      "owner": "C",
+      "criterion": "Compare existing and new resource values for same fixed seed/save, civ and turn; verify gold, science, happiness, culture, religion on/off, strategic resources and corresponding clicks including overview; negative values and zero preserved.",
+      "evidence": "Matched captures and observed action results",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-04",
+      "owner": "C",
+      "criterion": "Next-turn/status action visually primary; original text/icon/action changes across pending unit/research, real next turn and disabled waiting states. No skipped required actions, no extra turn, preserve hotkeys/context menu and status wrapping.",
+      "evidence": "Actual runtime test and screenshots; not merely appearance",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-05",
+      "owner": "C",
+      "criterion": "Unit and city selected cards visually distinguishable via accent/name treatment and existing icons; same unit/city data, deselection, prev/next idle, action panel position, health and multi-selection; summary/spy behavior retained.",
+      "evidence": "Matched actual selected unit, city, summary; functional checks",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-06",
+      "owner": "C",
+      "criterion": "Landscape 1920x1080 and 2400x1080 (16:9/20:9), portrait fallback; long localized labels and available strategic resources; no clipping/overlap with minimap, tech/policy/diplomacy, status buttons or tutorial. Use actual viewport measurements.",
+      "evidence": "Game-only screenshots and geometry measurements; unresolved variants explicitly unverified",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-07",
+      "owner": "C",
+      "criterion": "Normal text contrast >=4.5:1 measured on actual HUD backgrounds in default skin; distinguish negative/positive by existing text/icon semantics, preserve custom skin precedence and disabled state readability.",
+      "evidence": "Color/contrast report with measured effective colors",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-08",
+      "owner": "C",
+      "criterion": "Exact own-repo PR head green CI, APK package/hash/signature, baseline F0 gate and physical device G3/G5 tests required before visual merge; emulator supplementary only. No crash, lost save, or invented FPS/RAM.",
+      "evidence": "PR, run/artifact IDs, device evidence and M1 scorecard",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    },
+    {
+      "id": "HUD-09",
+      "owner": "C",
+      "criterion": "Verify rollback by isolated overlay removal/revert preserving menu/F0 behavior, no shared skin mutation or saved-data changes.",
+      "evidence": "Diff/revert plan and regression tests",
+      "mandatory": true,
+      "status": "PENDING_IMPLEMENTATION_OR_QA"
+    }
+  ],
+  "non_goals": [
+    "gameplay/economy changes",
+    "new art/atlas",
+    "physical device action by A",
+    "new build by A"
+  ],
+  "rollback": "Isolated HUD overlay and CI hook; C-reviewed revert retaining F0/menu; no save/schema changes."
+}

@@ -1,17 +1,13 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "role": "A",
   "branch": "planning-lab",
   "tasks": {
     "HUD-PLAN-001": {
       "role": "A",
-      "status": "RUNNING",
-      "lease": {
-        "owner": "A",
-        "token": "A-manual-harness65-2026-11-29T06:57:20.535Z",
-        "expires": "2026-11-29T07:06:20.535Z"
-      },
+      "status": "DONE",
+      "lease": null,
       "depends_on": [],
       "exclusive": [
         "planning-lab:studio/proposals"
@@ -22,9 +18,15 @@
         "acceptance and rollback",
         "base SHA and menu dependency"
       ],
-      "evidence": [],
+      "evidence": [
+        "studio/proposals/HUD-PLAN-001.md",
+        "studio/proposals/HUD-PLAN-001.contract.json",
+        "studio/run-logs/A-manual-harness65.json"
+      ],
       "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
-      "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea"
+      "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+      "blocker": null,
+      "handoff": "A proposal ready; reconcile D priority and accepted menu base before canonical adoption. No implementation authorized by this artifact."
     }
   }
 }
