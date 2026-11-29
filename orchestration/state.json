@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 2,
+  "revision": 3,
   "cycle": 1,
   "phase": "F1_PREPARATION",
   "next_role": "A",
@@ -10,7 +10,11 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": 46213007315,
   "artifact_id": 15290492980,
-  "lease": null,
+  "lease": {
+    "owner": "A",
+    "token": "A-manual-F1-001-r3",
+    "expires_at": "2026-11-29T04:00:00Z"
+  },
   "pr": null,
   "checks": {
     "build": "PASS",
