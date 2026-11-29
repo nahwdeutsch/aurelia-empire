@@ -1,21 +1,17 @@
 {
   "schema": 1,
-  "revision": 9,
+  "revision": 10,
   "cycle": 2,
   "phase": "F1_PREPARATION",
-  "next_role": "A",
-  "status": "PLAN_READY",
-  "item": "F1-CI-001",
-  "base_sha": "795786c837b822046a910eaee0bc1c116d902b1d",
+  "next_role": "B",
+  "status": "READY_FOR_BUILD",
+  "item": "F1-OVERLAY-002",
+  "base_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d",
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
-  "build_run_id": 46216875889,
-  "artifact_id": 15292013393,
-  "lease": {
-    "owner": "A",
-    "token": "A-F1-cycle2-r9",
-    "expires_at": "2026-11-29T04:00:00Z"
-  },
-  "pr": 1,
+  "build_run_id": null,
+  "artifact_id": null,
+  "lease": null,
+  "pr": null,
   "checks": {
     "build": "PASS_F1",
     "artifact_download": "PASS",
@@ -33,18 +29,24 @@
     "paid_services": false,
     "active_ci_builds_max": 1
   },
-  "handoff": "F1-CI-001 accepted and merged. F0 runtime still unverified; A may select reversible F1 signing or regression infrastructure only. Check post-merge CI before launching another build. C must retry F0 device gate before visual/gameplay acceptance.",
+  "handoff": "Implement F1-OVERLAY-002 only; post-merge CI passed; F0 device gate remains pending.",
   "paused": false,
   "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
   "f0_build_run_id": 46213007315,
   "f0_artifact_id": 15290492980,
-  "work_package": "orchestration/journal/F1-CI-001.md",
+  "work_package": "orchestration/journal/F1-OVERLAY-002.md",
   "cadence": {
     "A": 20,
     "B": 40,
     "C": 0
   },
-  "branch": "engineer/f1-ci-001",
-  "head_sha": "e5757f22adeeffaf6891f24a96e65ab79fea1146",
-  "merge_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d"
+  "branch": "engineer/f1-overlay-002",
+  "head_sha": null,
+  "merge_sha": null,
+  "previous_work": {
+    "item": "F1-CI-001",
+    "pr": 1,
+    "merge_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d",
+    "post_merge_ci": 46218117895
+  }
 }
