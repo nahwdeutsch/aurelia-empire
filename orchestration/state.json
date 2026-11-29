@@ -1,39 +1,36 @@
 {
   "schema": 1,
-  "revision": 13,
-  "cycle": 2,
+  "revision": 14,
+  "cycle": 3,
   "phase": "F1_PREPARATION",
-  "next_role": "C",
-  "status": "BUILD_SUBMITTED",
+  "next_role": "A",
+  "status": "PLAN_READY",
   "item": "F1-OVERLAY-002",
   "base_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d",
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": 46221147137,
-  "artifact_id": null,
-  "lease": {
-    "owner": "C",
-    "token": "C-F1-OVERLAY-002-20261129T040011Z",
-    "expires_at": "2026-11-29T04:20:00Z"
-  },
+  "artifact_id": 15294440923,
+  "lease": null,
   "pr": 2,
   "checks": {
-    "build": "PENDING_CI",
+    "build": "PASS_EXACT_PR_HEAD",
     "artifact_download": "PASS",
-    "sha256": "PASS_LOCAL",
-    "signature": "PASS_CI_V2",
+    "sha256": "PASS_LOCAL_ZIP_AND_APK",
+    "signature": "PASS_CI_V1_V2",
     "package": "PASS_CI",
-    "device": "PENDING_LOW_BATTERY",
-    "overlay_tests": "PENDING_CI"
+    "device": "DEFERRED_OTHER_FOREGROUND_OR_LOCK_UNKNOWN",
+    "overlay_tests": "PASS_CI_AND_34_INDEPENDENT_CASES",
+    "post_merge_ci": "PENDING"
   },
   "blockers": [
-    "F0 device test deferred: battery below minimum threshold and not charging."
+    "F0 device test pending: battery now 83%, ADB connected; foreground not confirmed safe and lock status uncertain. No installation or interaction performed."
   ],
   "budget": {
     "kaggle_gpu_minutes": 0,
     "paid_services": false,
     "active_ci_builds_max": 1
   },
-  "handoff": "Review PR #2 exact head and CI run 46221147137; independently verify fail-closed regression cases. F0 runtime still pending.",
+  "handoff": "F1-OVERLAY-002 accepted. Prioritize F0 device eligibility and isolated visual main-menu prototype per M1; do not merge visual changes before runtime gate. Verify post-merge CI before next dependent build.",
   "paused": false,
   "f0_status": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
   "f0_build_run_id": 46213007315,
@@ -46,11 +43,11 @@
   },
   "branch": "engineer/f1-overlay-002",
   "head_sha": "43953f607855434d2bfd4359749c53bdade15c51",
-  "merge_sha": null,
+  "merge_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
   "previous_work": {
-    "item": "F1-CI-001",
-    "pr": 1,
-    "merge_sha": "a4d2d8e497eced9de1beadfc5d6c7a83c5c1f04d",
-    "post_merge_ci": 46218117895
+    "item": "F1-OVERLAY-002",
+    "pr": 2,
+    "merge_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+    "post_merge_ci": 46222972637
   }
 }
