@@ -70,6 +70,12 @@ function testEngine(E,F){
  test("C06_resume_failed",()=>{const bad={...good,actions:[]};const r=E.save_checkpoint(cp(bad),now).record;return r.status==="CHECKPOINTED"&&r.test.passed===5&&E.run_acceptance_tests("HUD_CONTRACT_FIXTURE_V1",r.candidate).all_pass===false});
  test("C07_no_fake_evidence",()=>E.save_checkpoint({...cp({...good,actions:[]}),test:{all_pass:true}},now).record.status==="CHECKPOINTED");
  test("C08_oversized_lease",()=>throws(()=>E.save_checkpoint({...cp(),lease:{...cp().lease,expires:"2026-11-29T07:20:00Z"}},now),"LEASE_INVALID"));
+ test("A21_prototype_role_rejected",()=>throws(()=>a(edit(live,x=>x.role="__proto__")),"INVALID_SNAPSHOT_REFS"));
+ test("A22_canonical_claim_ref",()=>{const v=a(live("B"));return v.claim_branch==="orchestration"&&v.claim_head===H&&v.implementation_branch==="engineer/menu"&&!Object.hasOwn(v,"head")});
+ test("A23_independent_claim_ref",()=>{const v=a(live());return v.claim_branch==="planning-lab"&&v.claim_head===H&&v.implementation_branch===null});
+ test("D05_prototype_code_unknown",()=>E.diagnose_failure("__proto__").category==="UNKNOWN");
+ test("C09_unknown_candidate_field",()=>throws(()=>E.save_checkpoint(cp({...good,secret:"not permitted"}),now),"UNSAFE_CHECKPOINT_DATA"));
+ test("C10_oversized_actions",()=>throws(()=>E.save_checkpoint(cp({...good,actions:Array(21).fill("nextTurn")}),now),"UNSAFE_CHECKPOINT_DATA"));
  return {passed:results.filter(x=>x.status==="PASS").length,total:results.length,results};
 }
 

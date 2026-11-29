@@ -1,5 +1,6 @@
 function makeEngine(){
 const REPO="nahwdeutsch/aurelia-empire",ROLES={A:"planning-lab",B:"engineering-lab",C:"qa-lab",D:"product-direction",E:"art-lab"};
+const isRole=x=>typeof x==="string"&&Object.hasOwn(ROLES,x);
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{40}$/.test(x);
 const pos=x=>Number.isSafeInteger(x)&&x>0;
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -8,11 +9,11 @@ const validId=x=>typeof x==="string"&&/^[A-Z0-9][A-Z0-9_-]{1,79}$/.test(x);
 const date=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
 const specPath=x=>typeof x==="string"&&/^orchestration\/journal\/[A-Za-z0-9_-]+\.md$/.test(x);
 const requiredSteps=["Record project revision","Record exact upstream revision","Test source overlay","Apply source overlay","Build debug APK","Verify APK identity and signature"];
-function leaseInfo(l){if(l==null)return null;if(!ROLES[l.owner]||!date(l.expires??l.expires_at))fail("INVALID_LEASE");return {owner:l.owner,expires:l.expires??l.expires_at,reconcile:true}}
+function leaseInfo(l){if(l==null)return null;if(!isRole(l.owner)||!date(l.expires??l.expires_at))fail("INVALID_LEASE");return {owner:l.owner,expires:l.expires??l.expires_at,reconcile:true}}
 function checkSnapshot(x,now){
- if(!x||!ROLES[x.role]||!date(now)||!x.refs||!["main","orchestration","product-direction",ROLES[x.role]].every(k=>sha(x.refs[k])))fail("INVALID_SNAPSHOT_REFS");
+ if(!x||!isRole(x.role)||!date(now)||!x.refs||!["main","orchestration","product-direction",ROLES[x.role]].every(k=>sha(x.refs[k])))fail("INVALID_SNAPSHOT_REFS");
  const s=x.state,l=x.lane;
- if(!s||s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||typeof s.paused!=="boolean"||!ROLES[s.next_role]||!validId(s.item)||!sha(s.base_sha)||!sha(s.upstream_sha)||!specPath(s.work_package)||typeof s.status!=="string")fail("INVALID_STATE");
+ if(!s||s.schema!==1||!Number.isSafeInteger(s.revision)||s.revision<0||typeof s.paused!=="boolean"||!isRole(s.next_role)||!validId(s.item)||!sha(s.base_sha)||!sha(s.upstream_sha)||!specPath(s.work_package)||typeof s.status!=="string")fail("INVALID_STATE");
  if(!l||l.role!==x.role||l.branch!==ROLES[x.role]||!Number.isSafeInteger(l.revision)||l.revision<0||!l.tasks||Array.isArray(l.tasks)||typeof l.tasks!=="object")fail("INVALID_LANE");
  leaseInfo(s.lease);
  for(const [id,t] of Object.entries(l.tasks)){
@@ -38,7 +39,7 @@ function get_assignment(x,now){
  else if(ready){mode="INDEPENDENT";task=ready[0]}
  const p=x.priority;
  const fresh=!!p&&p.base_sha===x.refs.main&&Number.isSafeInteger(p.observed_state_revision)&&p.observed_state_revision<=s.revision&&date(p.valid_until)&&Date.parse(p.valid_until)>Date.parse(now);
- const a={mode,task_id:task,role,branch:mode==="CANONICAL"?s.branch:branch,head:mode==="CANONICAL"?x.refs.orchestration:x.refs[branch],revision:mode==="CANONICAL"?s.revision:l.revision,canonical_revision:s.revision,base_sha:s.base_sha,spec_ref:x.refs.orchestration,priority_fresh:fresh,requires_fresh_CAS:true};
+ const a={mode,task_id:task,role,claim_branch:mode==="CANONICAL"?"orchestration":branch,claim_head:mode==="CANONICAL"?x.refs.orchestration:x.refs[branch],implementation_branch:mode==="CANONICAL"?s.branch:null,revision:mode==="CANONICAL"?s.revision:l.revision,canonical_revision:s.revision,base_sha:s.base_sha,spec_ref:x.refs.orchestration,priority_fresh:fresh,requires_fresh_CAS:true};
  if(mode==="INDEPENDENT"){a.summary=ready[1].summary;a.acceptance=ready[1].acceptance}
  if(mode==="CANONICAL"){a.specification=x.spec;a.spec_path=s.work_package}
  return a;
@@ -56,7 +57,7 @@ function get_remaining_checks(x,now){
 }
 function diagnose_failure(code,checks=[]){
  const map={GITHUB_UNAVAILABLE:["EXTERNAL","Use original V5 connector once; do not infer state."],N8N_UNAVAILABLE:["EXTERNAL","Use original V5; do not retry repeatedly."],STALE_HEAD:["CONFLICT","Re-read actual ref and reconcile; never force."],LEASE_EXPIRED:["CONFLICT","Inspect actual side effects before recovery."],STALE_SPEC:["DEPENDENCY","Refresh exact specification and D direction."],TEST_FAILED:["TEST","Inspect failed IDs, correct defect, rerun affected fixed suite."],CI_PENDING:["EXTERNAL","Checkpoint, perform eligible independent work; no duplicate CI."],APPROVAL_REQUIRED:["APPROVAL","Stop affected side effect; preserve C gate."]};
- const a=map[code]??["UNKNOWN","Fail closed; record evidence and use V5."];
+ const a=Object.hasOwn(map,code)?map[code]:["UNKNOWN","Fail closed; record evidence and use V5."];
  return {code,category:a[0],next:a[1],failed:checks.filter(c=>c.status==="FAIL"||c.status==="UNSATISFIED").map(c=>c.id),retry_identical:false};
 }
 function fixtureChecks(candidate){
@@ -90,7 +91,8 @@ function save_checkpoint(req,now){
  const l=req.lease;
  if(!l||l.owner!==req.role||typeof l.token!=="string"||!l.token||l.token!==req.expected_token||!date(l.expires)||Date.parse(l.expires)<=Date.parse(now)||Date.parse(l.expires)-Date.parse(now)>600000)fail("LEASE_INVALID");
  if(!Number.isSafeInteger(req.revision)||req.revision<0||typeof req.next_action!=="string"||!req.next_action.trim()||req.next_action.length>500||!req.candidate)fail("INVALID_CHECKPOINT");
- const test=run_acceptance_tests("HUD_CONTRACT_FIXTURE_V1",req.candidate);
+ const q=req.candidate;if(!q||typeof q!=="object"||Array.isArray(q)||Object.keys(q).some(k=>!["palette","actions","anchors","rollback","gameplayChanged","globalSkinChanged"].includes(k))||!q.palette||typeof q.palette!=="object"||Object.keys(q.palette).some(k=>!["navy","gold","ivory"].includes(k))||!Array.isArray(q.actions)||!Array.isArray(q.anchors)||q.actions.length>20||q.anchors.length>20||[...q.actions,...q.anchors,...Object.values(q.palette),q.rollback].some(v=>typeof v!=="string"||v.length>100)||typeof q.gameplayChanged!=="boolean"||typeof q.globalSkinChanged!=="boolean")fail("UNSAFE_CHECKPOINT_DATA");
+ const test=run_acceptance_tests("HUD_CONTRACT_FIXTURE_V1",q);
  return {branch:req.branch,expected_head:req.expected_head,force:false,path:"qualification/checkpoint.json",record:{schema:1,scope:"SYNTHETIC_QUALIFICATION_ONLY",task_id:req.task_id,role:req.role,revision:req.revision+1,spec_sha:req.spec_sha,candidate:clone(req.candidate),test,next_action:req.next_action,status:test.all_pass?"FIXTURE_TESTS_PASSED":"CHECKPOINTED",saved_utc:now},persisted:false,requires_transport_CAS:true};
 }
 return {get_assignment,get_remaining_checks,run_acceptance_tests,diagnose_failure,save_checkpoint,validate_completion,checkSnapshot};
