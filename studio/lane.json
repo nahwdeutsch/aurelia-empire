@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "role": "C",
+  "branch": "qa-lab",
+  "tasks": {
+    "F0-DEVICE-001": {
+      "role": "C",
+      "status": "READY",
+      "lease": null,
+      "depends_on": [],
+      "exclusive": [
+        "physical-android"
+      ],
+      "summary": "Independent F0 trusted APK installation/background QA under owner authorization; record evidence only, no G5 pass/merge from this lane.",
+      "acceptance": [
+        "verified APK SHA/signature/package",
+        "installation status",
+        "remaining interactive tests"
+      ],
+      "evidence": [],
+      "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+      "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea"
+    }
+  }
+}
