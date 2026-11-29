@@ -54,10 +54,53 @@
     "max_active_ci": 1
   },
   "candidate_qa": {
-    "status": "INSTALLED_OWNER_PILOT_REQUESTED",
+    "status": "PILOT_IN_PROGRESS",
     "branch": "qa-lab",
     "request_commit": "2ef62ca653ca37f8fe46116f52f5634403f3da7e",
     "source_run": 46222972637,
-    "artifact_id": 15294831673
+    "artifact_id": 15294831673,
+    "pilot_run": 46231517135,
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Validate request and verifier",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Retrieve exact successful candidate artifact",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Enable KVM on disposable runner",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "Run exact candidate smoke and capture menu",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "name": "Upload evidence",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+        "status": "pending",
+        "conclusion": null
+      }
+    ]
   }
 }

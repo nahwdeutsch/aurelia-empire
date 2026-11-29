@@ -44,6 +44,53 @@
         "tests": 13,
         "artifact_id": 15297827605,
         "semantic_limit": "world welcome dialog; research unverified"
+      },
+      {
+        "id": 46231517135,
+        "result": "IN_PROGRESS",
+        "source_run": 46222972637,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate request and verifier",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Retrieve exact successful candidate artifact",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Enable KVM on disposable runner",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run exact candidate smoke and capture menu",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Upload evidence",
+            "status": "pending",
+            "conclusion": null
+          },
+          {
+            "name": "Post Run actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+            "status": "pending",
+            "conclusion": null
+          }
+        ]
       }
     ],
     "art_shape_iou_improvement": {

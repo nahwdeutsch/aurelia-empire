@@ -7,3 +7,5 @@
 - D metrics/self-improvement: actual historical snapshot, compact prompt experiment and recovery rules. Post-migration throughput remains unmeasured.
 - Recovery: specific failures diagnosed and corrected in pilots; bounded retry/reconcile and lease tests. Physical phone timeout; no G5 PASS.
 - Main and canonical orchestration not modified by migration. No paid resources or extra automations. M1 gates/deadline unchanged.
+
+- Candidate QA run 46231517135 observed in_progress/pending; verifier and exact artifact retrieval passed. Review final CI/artifact before claiming complete. Do not duplicate.
