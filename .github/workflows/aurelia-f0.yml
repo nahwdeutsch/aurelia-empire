@@ -1,9 +1,12 @@
 name: AURELIA F0 Android qualification
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/aurelia-f0.yml', 'patches/**', 'tests/**']
   push:
     branches: [main]
-    paths: ['.github/workflows/aurelia-f0.yml']
+    paths: ['.github/workflows/aurelia-f0.yml', 'patches/**', 'tests/**']
 permissions:
   contents: read
 concurrency:
@@ -11,16 +14,27 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Record project revision
+        run: git rev-parse HEAD | tee project-commit.txt
+      - uses: actions/checkout@v5
+        with:
+          path: upstream
           repository: yairm210/Unciv
-          ref: '5.0.3'
+          ref: '4a3cae2f424e88216adcb3521f16ec38418d3bef'
           persist-credentials: false
       - name: Record exact upstream revision
-        run: git rev-parse HEAD | tee upstream-commit.txt
+        working-directory: upstream
+        run: |
+          git rev-parse HEAD | tee upstream-commit.txt
+          test "$(cat upstream-commit.txt)" = '4a3cae2f424e88216adcb3521f16ec38418d3bef'
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -42,31 +56,19 @@ jobs:
             echo '::warning::API 37 unavailable; qualifying API 36 compatibility without suppressing dependency checks'
           fi
       - uses: gradle/actions/setup-gradle@v6
-      - name: Isolate application ID and label (keep Kotlin namespace)
+      - name: Test source overlay
+        run: python3 -m unittest discover -s tests -v
+      - name: Apply source overlay
+        working-directory: upstream
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import os
-          p = Path('android/build.gradle.kts')
-          s = p.read_text()
-          old = 'applicationId = BuildConfig.identifier'
-          assert s.count(old) == 1, 'Upstream applicationId layout changed'
-          s = s.replace(old, 'applicationId = "com.aurelia.empire"')
-          sdk = int(os.environ['AURELIA_COMPILE_SDK'])
-          assert s.count('compileSdk = 37') == 1
-          s = s.replace('compileSdk = 37', f'compileSdk = {sdk}')
-          p.write_text(s)
-          p = Path('android/res/values/strings.xml')
-          s = p.read_text()
-          old = '<string name="app_name">Unciv</string>'
-          assert s.count(old) == 1, 'Upstream app label changed'
-          p.write_text(s.replace(old, '<string name="app_name">AURELIA F0</string>'))
-          PY
+          python3 ../patches/apply_f0.py
           git diff --check
           git diff > f0-source.patch
       - name: Build debug APK
+        working-directory: upstream
         run: ./gradlew :android:assembleDebug --no-daemon --stacktrace
       - name: Verify APK identity and signature
+        working-directory: upstream
         run: |
           set -euo pipefail
           APK=$(find android/build/outputs/apk/debug -name '*.apk' -print -quit)
@@ -81,11 +83,11 @@ jobs:
           grep -al 'AndroidLauncher' /tmp/aurelia-dex/classes*.dex > /dev/null
           mkdir -p out
           cp "$APK" out/AURELIA-F0-debug.apk
-          cp upstream-commit.txt f0-source.patch apk-badging.txt apk-signature.txt out/
+          cp ../project-commit.txt upstream-commit.txt f0-source.patch apk-badging.txt apk-signature.txt out/
           (cd out && sha256sum AURELIA-F0-debug.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: aurelia-f0-android
-          path: out/
+          path: upstream/out/
           if-no-files-found: error
           retention-days: 7
