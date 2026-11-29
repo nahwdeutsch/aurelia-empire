@@ -80,6 +80,8 @@ function testEngine(E,F){
  test("A25_other_expired_utc_no_canonical_claim",()=>a(edit(()=>live("B"),x=>x.state.lease={owner:"A",expires_utc:"2026-11-29T06:59:00Z"})).mode==="INDEPENDENT");
  test("A26_conflicting_expiry_rejected",()=>throws(()=>a(edit(live,x=>x.state.lease={owner:"A",expires_utc:now,expires:"2026-11-29T07:05:00Z"})),"INVALID_LEASE"));
  test("A27_equivalent_expiry_aliases",()=>a(edit(live,x=>x.state.lease={owner:"A",expires_utc:now,expires_at:"2026-11-29T07:00:00+00:00"})).mode==="RECONCILE_OWN_LEASE");
+ test("A28_own_canonical_reconcile_exact_ref",()=>{const v=a(edit(()=>live("B"),x=>x.state.lease={owner:"B",expires_utc:"2026-11-29T06:59:00Z"}));return v.mode==="RECONCILE_OWN_LEASE"&&v.claim_branch==="orchestration"&&v.claim_head===H&&v.revision===16&&v.task_id==="F2-MENU-001"&&v.implementation_branch==="engineer/menu"&&v.lease_reconciliation_required===true});
+ test("A29_lane_reconcile_own_ref",()=>{const v=a(edit(live,x=>{const t=x.lane.tasks["FIXTURE-001"];t.status="RUNNING";t.lease={owner:"A",expires_utc:now}}));return v.mode==="RECONCILE_LANE"&&v.claim_branch==="planning-lab"&&v.task_id==="FIXTURE-001"&&v.lease_reconciliation_required===true});
  return {passed:results.filter(x=>x.status==="PASS").length,total:results.length,results};
 }
 

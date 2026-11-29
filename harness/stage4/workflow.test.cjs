@@ -44,3 +44,5 @@ test("missing spec fails closed",()=>{const f=fixture();const e=evidence(f);e[0]
 test("duplicate CI association rejected",()=>{const f=fixture("C",true),e=evidence(f);e[4].pairedItem.item=3;assert.throws(()=>result(f,plan(f),e),/INVALID_ASSOCIATION/)});
 test("paused project cannot produce actionable assignment",()=>{const f=fixture();f.state.paused=true;f.inputs[0]=response(0,f.state);assert.equal(result(f).assignment.mode,"PAUSED")});
 test("source base input remains unchanged",()=>{const f=fixture("C",true),p=plan(f),before=JSON.stringify(p);result(f,p,evidence(f).reverse());assert.equal(JSON.stringify(p),before)});
+
+test("expired canonical B lease points to canonical ref and requires reconciliation",()=>{const f=fixture();f.state.lease={owner:"B",expires_utc:"2026-11-29T09:54:30Z"};f.inputs[0]=response(0,f.state);const a=result(f).assignment;assert.equal(a.mode,"RECONCILE_OWN_LEASE");assert.equal(a.task_id,"F2-MENU-001");assert.equal(a.claim_branch,"orchestration");assert.equal(a.claim_head,H);assert.equal(a.revision,16);assert.equal(a.lease_reconciliation_required,true)});

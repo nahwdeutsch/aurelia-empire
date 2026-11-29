@@ -33,13 +33,13 @@ function get_assignment(x,now){
  const allowed={A:["PLAN_READY"],B:["READY_FOR_BUILD","FIX_REQUIRED"],C:["BUILD_SUBMITTED","WAITING_CI","QA_READY","BUILD_VERIFIED","F0_READY","BLOCKED"]};
  let mode="NO_ELIGIBLE_TASK",task=null;
  if(s.paused)mode="PAUSED";
- else if(lease?.owner===role)mode="RECONCILE_OWN_LEASE";
+ else if(lease?.owner===role){mode="RECONCILE_OWN_LEASE";task=s.item}
  else if(current) {mode="RECONCILE_LANE";task=current[0]}
  else if(role===s.next_role&&!lease&&allowed[role]?.includes(s.status)){mode="CANONICAL";task=s.item}
  else if(ready){mode="INDEPENDENT";task=ready[0]}
  const p=x.priority;
  const fresh=!!p&&p.base_sha===x.refs.main&&Number.isSafeInteger(p.observed_state_revision)&&p.observed_state_revision<=s.revision&&date(p.valid_until)&&Date.parse(p.valid_until)>Date.parse(now);
- const a={mode,task_id:task,role,claim_branch:mode==="CANONICAL"?"orchestration":branch,claim_head:mode==="CANONICAL"?x.refs.orchestration:x.refs[branch],implementation_branch:mode==="CANONICAL"?s.branch:null,revision:mode==="CANONICAL"?s.revision:l.revision,canonical_revision:s.revision,base_sha:s.base_sha,spec_ref:x.refs.orchestration,priority_fresh:fresh,requires_fresh_CAS:true};
+ const canonical=mode==="CANONICAL"||mode==="RECONCILE_OWN_LEASE";const a={mode,task_id:task,role,claim_branch:canonical?"orchestration":branch,claim_head:canonical?x.refs.orchestration:x.refs[branch],implementation_branch:canonical?s.branch:null,revision:canonical?s.revision:l.revision,canonical_revision:s.revision,base_sha:s.base_sha,spec_ref:x.refs.orchestration,priority_fresh:fresh,requires_fresh_CAS:true,lease_reconciliation_required:mode==="RECONCILE_OWN_LEASE"||mode==="RECONCILE_LANE"};
  if(mode==="INDEPENDENT"){a.summary=ready[1].summary;a.acceptance=ready[1].acceptance}
  if(mode==="CANONICAL"){a.specification=x.spec;a.spec_path=s.work_package}
  return a;
