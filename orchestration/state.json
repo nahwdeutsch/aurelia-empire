@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 4,
+  "revision": 5,
   "cycle": 1,
   "phase": "F1_PREPARATION",
   "next_role": "B",
@@ -10,7 +10,11 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": null,
   "artifact_id": null,
-  "lease": null,
+  "lease": {
+    "owner": "B",
+    "token": "B-F1-CI-001-r5",
+    "expires_at": "2026-11-29T04:30:00Z"
+  },
   "pr": null,
   "checks": {
     "build": "PASS",
