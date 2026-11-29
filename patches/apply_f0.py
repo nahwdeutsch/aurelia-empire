@@ -1,16 +1,33 @@
 from pathlib import Path
 import os
-p = Path('android/build.gradle.kts')
-s = p.read_text()
-old = 'applicationId = BuildConfig.identifier'
-assert s.count(old) == 1, 'Upstream applicationId layout changed'
-s = s.replace(old, 'applicationId = "com.aurelia.empire"')
-sdk = int(os.environ['AURELIA_COMPILE_SDK'])
-assert s.count('compileSdk = 37') == 1
-s = s.replace('compileSdk = 37', f'compileSdk = {sdk}')
-p.write_text(s)
-p = Path('android/res/values/strings.xml')
-s = p.read_text()
-old = '<string name="app_name">Unciv</string>'
-assert s.count(old) == 1, 'Upstream app label changed'
-p.write_text(s.replace(old, '<string name="app_name">AURELIA F0</string>'))
+
+
+def replace_once(text, marker, replacement, label):
+    if text.count(marker) != 1:
+        raise SystemExit(f"Overlay preflight: expected exactly one {label} marker")
+    return text.replace(marker, replacement)
+
+
+def main():
+    sdk = os.environ.get("AURELIA_COMPILE_SDK")
+    if sdk not in ("36", "37"):
+        raise SystemExit("Overlay preflight: AURELIA_COMPILE_SDK must be 36 or 37")
+    gradle = Path("android/build.gradle.kts")
+    strings = Path("android/res/values/strings.xml")
+    try:
+        g = gradle.read_text(encoding="utf-8")
+        x = strings.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        raise SystemExit("Overlay preflight: cannot read required UTF-8 input files")
+    g = replace_once(g, "applicationId = BuildConfig.identifier",
+                     'applicationId = "com.aurelia.empire"', "applicationId")
+    g = replace_once(g, "compileSdk = 37", f"compileSdk = {sdk}", "compileSdk")
+    x = replace_once(x, '<string name="app_name">Unciv</string>',
+                     '<string name="app_name">AURELIA F0</string>', "app_name")
+    # Validation is complete before either write; not a crash-safe transaction.
+    gradle.write_text(g, encoding="utf-8")
+    strings.write_text(x, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()
