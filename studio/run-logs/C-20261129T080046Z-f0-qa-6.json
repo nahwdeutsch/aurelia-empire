@@ -1,0 +1,15 @@
+{
+  "run_id": "C-20261129T080046Z-f0-qa-6",
+  "role": "C",
+  "task_id": "F0-DEVICE-001",
+  "eligible": true,
+  "outcome": "WAITING",
+  "product_visible": false,
+  "evidence": [
+    "F0 run 46213007315 job 141190692203: package com.aurelia.empire, v1/v2 signature true; artifact 15290492980 unexpired, archive digest sha256:a08909e0227a51bd5f7c38ce91025f059b48a35c67650ec586953b00d2a08290",
+    "Pilot 46229720611 success; 46230368238 failed emulator smoke; candidate pilot 46231517135 success, job 141248155725 package/signature verified; no physical G5 evidence",
+    "Desktop Commander list_devices: both registered endpoints offline; no ADB, installation or device interaction attempted"
+  ],
+  "blocker": "ANDROID_TRANSPORT_OFFLINE",
+  "recovery": "Verify authorized Android endpoint online, then recheck battery, exact APK bytes/signature and device lease before background installation. No CI retry."
+}
