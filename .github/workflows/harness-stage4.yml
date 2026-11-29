@@ -1,0 +1,27 @@
+name: Harness stage4 isolated code qualification
+on:
+  push:
+    branches: [harness-stage4]
+    paths: ['harness/stage4/**', '.github/workflows/harness-stage4.yml']
+permissions:
+  contents: read
+concurrency:
+  group: harness-stage4-isolated
+  cancel-in-progress: false
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Record exact source
+        run: |
+          git rev-parse HEAD
+          node --version
+          git hash-object harness/stage4/batch.test.cjs
+      - name: Existing V2 regression
+        run: node harness/v2/test.cjs
+      - name: Frozen stage4 contract tests
+        run: node --test harness/stage4/batch.test.cjs
