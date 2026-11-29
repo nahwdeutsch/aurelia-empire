@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+  "task_id": "HARNESS-FIXTURE-001",
+  "role": "B",
+  "revision": 1,
+  "spec_sha": "ed9d19941899ce2d0df87a9152e13ae2f073a3b2",
+  "candidate": {
+    "palette": {
+      "navy": "#142334",
+      "gold": "#D8B675",
+      "ivory": "#F3EBDD"
+    },
+    "actions": [
+      "nextTurn"
+    ],
+    "anchors": [
+      "topbar",
+      "nextTurn",
+      "unitPanel"
+    ],
+    "rollback": "REMOVE_ISOLATED_OVERLAY",
+    "gameplayChanged": false,
+    "globalSkinChanged": false
+  },
+  "test": {
+    "scope": "SYNTHETIC_QUALIFICATION_ONLY",
+    "suite": "HUD_CONTRACT_FIXTURE_V1",
+    "checks": [
+      {
+        "id": "PALETTE",
+        "status": "PASS"
+      },
+      {
+        "id": "CONTRAST",
+        "status": "PASS"
+      },
+      {
+        "id": "ACTIONS",
+        "status": "FAIL"
+      },
+      {
+        "id": "ANCHORS",
+        "status": "PASS"
+      },
+      {
+        "id": "ROLLBACK",
+        "status": "PASS"
+      },
+      {
+        "id": "SCOPE",
+        "status": "PASS"
+      }
+    ],
+    "passed": 5,
+    "total": 6,
+    "all_pass": false
+  },
+  "next_action": "Restore selectUnit, selectCity and save, then rerun the fixed six checks.",
+  "status": "CHECKPOINTED",
+  "saved_utc": "2026-11-29T07:19:46.862Z"
+}
