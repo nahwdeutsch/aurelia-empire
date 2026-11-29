@@ -2,9 +2,13 @@
   "schema": 1,
   "task_id": "HARNESS-FIXTURE-001",
   "role": "B",
-  "revision": 1,
-  "status": "CHECKPOINTED",
-  "lease": null,
+  "revision": 2,
+  "status": "RUNNING",
+  "lease": {
+    "owner": "B",
+    "token": "qualification-resume-2026-11-29T07:21:14.859Z",
+    "expires": "2026-11-29T07:30:14.859Z"
+  },
   "scope": "SYNTHETIC_QUALIFICATION_ONLY",
   "checkpoint": "qualification/checkpoint.json",
   "checkpoint_execution": "69",
