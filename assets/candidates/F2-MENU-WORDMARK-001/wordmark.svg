@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="256" viewBox="0 0 1024 256">
+<title>AURELIA original geometric wordmark</title>
+<g fill="none" stroke="#D8B675" stroke-width="7" stroke-linejoin="round"><path d="M126 45 L199 87 V169 L126 211 L53 169 V87 Z"/><path d="M83 164 L126 78 L169 164 M101 133 H151"/></g>
+<g fill="#F3EBDD" fill-rule="evenodd"><path transform="translate(235 78)" d="M0 100 L32 0 H48 L80 100 H65 L55 69 H25 L15 100 Z M30 55 H50 L40 23 Z"/>
+<path transform="translate(329 78)" d="M0 0 H15 V66 Q15 87 40 87 Q65 87 65 66 V0 H80 V67 Q80 100 40 100 Q0 100 0 67 Z"/>
+<path transform="translate(423 78)" d="M0 0 H43 Q80 0 80 31 Q80 54 57 60 L82 100 H64 L39 63 H15 V100 H0 Z M15 14 V49 H43 Q65 49 65 31 Q65 14 43 14 Z"/>
+<path transform="translate(517 78)" d="M0 0 H75 V14 H15 V42 H65 V56 H15 V86 H75 V100 H0 Z"/>
+<path transform="translate(611 78)" d="M0 0 H15 V86 H75 V100 H0 Z"/>
+<path transform="translate(705 78)" d="M0 0 H48 V14 H31 V86 H48 V100 H0 V86 H17 V14 H0 Z"/>
+<path transform="translate(769 78)" d="M0 100 L32 0 H48 L80 100 H65 L55 69 H25 L15 100 Z M30 55 H50 L40 23 Z"/></g>
+<path d="M235 199 H861" stroke="#D8B675" stroke-width="3"/>
+</svg>

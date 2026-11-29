@@ -1,0 +1,29 @@
+{
+  "id": "F2-MENU-WORDMARK-001",
+  "status": "CANDIDATE_NOT_INTEGRATED",
+  "license": "CC0-1.0",
+  "provenance": "Original hand-authored vector geometry; no external font or artwork",
+  "source": "wordmark.svg",
+  "git_blob_sha": "429ff1933e9afdfbbac2fa2eee7d074bd7d3b19c",
+  "width": 1024,
+  "height": 256,
+  "transparent": true,
+  "anchor": "center",
+  "palette": [
+    "#D8B675",
+    "#F3EBDD"
+  ],
+  "upstream": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+  "integration": {
+    "source_png": "android/Images/OtherIcons/AureliaWordmark.png",
+    "region": "OtherIcons/AureliaWordmark",
+    "renderer": "MainMenuScreen.kt / ImageGetter.getImage",
+    "atlas": "game",
+    "packer": "buildSrc/src/main/kotlin/AndroidImagePacker.kt",
+    "note": "Optional only; retain text fallback. Rasterize SVG to RGBA PNG before upstream packer; SVG not supported by packer. Verify atlas region and actual screen layout."
+  },
+  "validation": {
+    "executed": "JS source structure checks: dimensions, 10 paths, horizontal extent",
+    "pending": "Python validation, raster alpha bounds, atlas packing, Android visual QA"
+  }
+}
