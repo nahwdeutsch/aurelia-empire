@@ -1,0 +1,5 @@
+# Original terrain pipeline — qualified candidate handoff
+Verified production run: https://github.com/nahwdeutsch/aurelia-empire/actions/runs/46229720611
+Artifact: https://github.com/nahwdeutsch/aurelia-empire/actions/runs/46229720611/artifacts/15297418854
+Artifact ZIP SHA256 a574ea0bcf4517a41e3faaa831ff7bccf53af2bfe83ce9c84e83f9bc562563c6. Five PNG hashes independently checked, contact sheet visually inspected; 64x56, shape IoU 0.9604–0.9709. These are plain procedural prototypes, not premium final art, not a game atlas and not integrated. Artifact expires 2026-12-06; generator and manifest persist in this branch.
+Reproduce with Pillow 11.3.0 and upstream exact commit 4a3cae2f424e88216adcb3521f16ec38418d3bef: python generator.py <upstream>/android/Images.Tilesets/TileSets/HexaRealm/Tiles <output>. No source color pixels copied. E should improve texture and geometry, verify actual atlas config, and hand off to B. B must test actual game placement; C alone accepts. Do not copy these into main merely because PNG checks passed.

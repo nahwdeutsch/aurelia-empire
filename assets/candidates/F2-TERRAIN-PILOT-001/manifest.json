@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "scope": "candidate_only",
+  "upstream": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
+  "generator": "studio/art_pipeline.py",
+  "assets": [
+    {
+      "name": "Grassland",
+      "file": "Grassland.png",
+      "sha256": "ef33936c89e1ab3b864725088a994aa5e1f80281dedcab3252ea5b97db49fcf6",
+      "size": [
+        64,
+        56
+      ],
+      "source_dimensions": "Grassland.png",
+      "reference_sha256": "512f9153be334b45ff549d666551efe0cb6b7c5278084e35f9a8cb9958f7bcc6",
+      "shape_iou": 0.9604,
+      "license": "CC0-1.0 original procedural output",
+      "status": "CANDIDATE_REQUIRES_ALIGNMENT_AND_RUNTIME_REVIEW"
+    },
+    {
+      "name": "Plains",
+      "file": "Plains.png",
+      "sha256": "95564a0e3fc6a9420c38adc7a4e3beac2335b9d62273997f026221b0ad8f0d67",
+      "size": [
+        64,
+        56
+      ],
+      "source_dimensions": "Plains.png",
+      "reference_sha256": "a9999c0e1ff18d7ae7b6c4f60638360647e76e3f15bb3698f8afcace5d252f27",
+      "shape_iou": 0.9604,
+      "license": "CC0-1.0 original procedural output",
+      "status": "CANDIDATE_REQUIRES_ALIGNMENT_AND_RUNTIME_REVIEW"
+    },
+    {
+      "name": "Desert",
+      "file": "Desert.png",
+      "sha256": "9374f0351c1852780738a51e1544ae9727b90e362a2f60762b458ac59dfbde76",
+      "size": [
+        64,
+        56
+      ],
+      "source_dimensions": "Desert.png",
+      "reference_sha256": "61307ab9255516d47879c5eace7ede9edb229fc9ee65e4430fa399c792c149cf",
+      "shape_iou": 0.9604,
+      "license": "CC0-1.0 original procedural output",
+      "status": "CANDIDATE_REQUIRES_ALIGNMENT_AND_RUNTIME_REVIEW"
+    },
+    {
+      "name": "Tundra",
+      "file": "Tundra.png",
+      "sha256": "fd03744c67689ed5535fc47a84d2720f355171baee5a7cf25d37806ef2c174a6",
+      "size": [
+        64,
+        56
+      ],
+      "source_dimensions": "Tundra.png",
+      "reference_sha256": "8382e171421786a5c13a884d9e122cb2166e4de5bb97875fee603df552c97e56",
+      "shape_iou": 0.9604,
+      "license": "CC0-1.0 original procedural output",
+      "status": "CANDIDATE_REQUIRES_ALIGNMENT_AND_RUNTIME_REVIEW"
+    },
+    {
+      "name": "Coast",
+      "file": "Coast.png",
+      "sha256": "6e82aee0ee8a376b91198625f336f8347c2f80f470ffbc997d1b59749fe918f5",
+      "size": [
+        64,
+        56
+      ],
+      "source_dimensions": "Coast.png",
+      "reference_sha256": "082299799874c8efd24dfe5bcc8148b582e65aee1289eb87d0e1daaaab51b0fc",
+      "shape_iou": 0.9709,
+      "license": "CC0-1.0 original procedural output",
+      "status": "CANDIDATE_REQUIRES_ALIGNMENT_AND_RUNTIME_REVIEW"
+    }
+  ],
+  "preview_sha256": "c30f80f5aebf8d631e5fbcab7eb4d0293036b8976f3b010e27f712b79021a882",
+  "integration": "B must verify exact tileset config, alignment and runtime; do not merge on this evidence alone."
+}
