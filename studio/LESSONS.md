@@ -9,3 +9,6 @@
 - Run 46229720611 succeeded: 12 tests, five actual PNGs, exact historical APK hash and Android emulator install/launch/relaunch. Independent artifact inspection: ZIP digest matched; shape IoU 0.9604–0.9709. Launch captures have Android immersive dialog, not approved goldens. Follow-up UI pilot 46230368238.
 - B latest run bd0adc3e-d480-8326-a3cc-e57cb6b08677 stopped after 8.9 seconds without reading context or claiming; reduce mandatory startup reads via compact RUNPACK and batched fetch. Re-evaluate after 2–3 eligible cycles; no guaranteed runtime.
 - Real CAS probe stale sibling rejected and independent ref accepted; two isolated probe branches, no live lease mutations.
+
+- UI run 46230368238 failed because shortcut opened keyboard; corrected touch navigation in 46230893853. Menu and new-game screens visually inspected; world has welcome modal and research identical, reject research as semantic evidence. No automatic golden promotion.
+- Device command timed out; C must verify connectivity before physical actions, continue cloud work when independent and eligible.

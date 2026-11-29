@@ -15,10 +15,11 @@
   },
   "android_adb": {
     "status": "PARTIAL",
-    "evidence": "C journal: connected, Xiaomi input restriction; background install unverified"
+    "evidence": "C journal: connected, Xiaomi input restriction; background install unverified",
+    "latest": "Termux test call timed out; physical QA not passed"
   },
   "cloud_emulator": {
-    "status": "VERIFIED_INSTALL_LAUNCH_RELAUNCH_ONLY",
+    "status": "VERIFIED_INSTALL_LAUNCH_RELAUNCH_MENU_NEW_GAME",
     "run_id": 46229720611,
     "artifact_id": 15297418854,
     "api": 35,
@@ -27,7 +28,9 @@
       1080
     ],
     "pss_kib": 105297,
-    "ui_followup_run": 46230368238
+    "ui_followup_run": 46230893853,
+    "ui_artifact_id": 15297827605,
+    "limit": "world welcome modal; research identical screenshot; fixed-seed/city unverified"
   },
   "art_generation": {
     "status": "VERIFIED_CANDIDATES_ONLY",
@@ -43,11 +46,18 @@
     "status": "UNIT_TESTED_AND_ACTUAL_PAIR_COMPARED",
     "run_id": 46229720611,
     "changed_pixels": 0,
-    "scope": "language-screen with OS overlay; not approved golden"
+    "scope": "actual menu/new-game/world comparisons; identical research image rejected; no approved golden"
   },
   "limits": {
     "paid_services": false,
     "kaggle_gpu_minutes": 0,
     "max_active_ci": 1
+  },
+  "candidate_qa": {
+    "status": "INSTALLED_OWNER_PILOT_REQUESTED",
+    "branch": "qa-lab",
+    "request_commit": "2ef62ca653ca37f8fe46116f52f5634403f3da7e",
+    "source_run": 46222972637,
+    "artifact_id": 15294831673
   }
 }

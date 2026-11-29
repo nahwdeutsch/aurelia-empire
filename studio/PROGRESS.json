@@ -10,10 +10,11 @@
   ],
   "f0": "BUILD_VERIFIED_DEVICE_UNVERIFIED",
   "studio_pilot": {
-    "run": 46229720611,
-    "status": "IN_PROGRESS",
-    "first_run": 46229643875,
-    "first_run_result": "tests and art passed; artifact layout failed; corrected"
+    "run": 46230893853,
+    "status": "PASS_CAPTURE_EXECUTION",
+    "artifact_id": 15297827605,
+    "physical_gate": "UNVERIFIED",
+    "candidate_qa": "OWNER_PILOT_REQUESTED"
   },
   "evidence": "Read live canonical ref and GitHub Actions before any decision."
 }

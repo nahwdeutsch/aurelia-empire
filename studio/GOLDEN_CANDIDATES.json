@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "run_id": 46230893853,
+  "artifact_id": 15297827605,
+  "archive_sha256": "6207c7da61af2299f337aee95ae65439e5d3f17024582d1fb70713dafe884b97",
+  "resolution": [
+    2400,
+    1080
+  ],
+  "language": "English",
+  "approved": false,
+  "scenarios": {
+    "main_menu": {
+      "status": "VISUALLY_REVIEWED_REFERENCE_CANDIDATE",
+      "sha256": "50a48d20bb1412306b14e8b18fa1e29d949c6cba5082d28382436dd5cd384df3"
+    },
+    "new_game": {
+      "status": "VISUALLY_REVIEWED_REFERENCE_CANDIDATE",
+      "sha256": "9dcb875a425cf17ad06ba6a122302cfdb136832dbd165b3a6674fd708d1caa0b"
+    },
+    "world": {
+      "status": "WELCOME_MODAL_ONLY",
+      "sha256": "993c14c49363186fabded695e8d3a4a81cf1c5fcc7558027772fe8557ca1e82f"
+    },
+    "research": {
+      "status": "REJECT_IDENTICAL_WORLD_CAPTURE"
+    },
+    "city": {
+      "status": "UNVERIFIED"
+    },
+    "fixed_seed": {
+      "status": "UNVERIFIED"
+    }
+  },
+  "note": "C must approve matching fixtures and review semantic/visual changes; no auto-promote."
+}

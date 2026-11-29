@@ -8,7 +8,7 @@
     "G4 five integrated terrain categories",
     "G5 physical Android gameplay, 10 turns and save/reload"
   ],
-  "emulator_scope": "supplementary launch/relaunch only",
+  "emulator_scope": "supplementary launch/relaunch, menu and new-game; no G5",
   "golden_scenarios": [
     "first-launch",
     "main-menu",
@@ -18,5 +18,6 @@
     "research"
   ],
   "approved_goldens": [],
-  "note": "C verifies actual game evidence; never auto-approve."
+  "note": "C verifies actual game evidence; never auto-approve.",
+  "reference_candidates": "studio/GOLDEN_CANDIDATES.json"
 }

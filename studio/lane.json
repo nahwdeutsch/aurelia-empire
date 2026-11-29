@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "revision": 0,
+  "role": "D",
+  "branch": "product-direction",
+  "tasks": {
+    "M1-SCORECARD-001": {
+      "role": "D",
+      "status": "READY",
+      "lease": null,
+      "depends_on": [],
+      "exclusive": [],
+      "summary": "Measure post-V5 agent runs and prioritize visible M1 delivery; classify blockers and propose one bounded correction if evidenced.",
+      "acceptance": [
+        "distinct actual run IDs and outcomes",
+        "coverage and denominator or null",
+        "no active package/deadline/security changes",
+        "next actionable priority and evidence"
+      ],
+      "evidence": []
+    }
+  }
+}

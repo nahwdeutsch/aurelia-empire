@@ -35,7 +35,15 @@
       },
       {
         "id": 46230368238,
-        "result": "IN_PROGRESS"
+        "result": "FAIL",
+        "reason": "keyboard shortcut obstructed new-game navigation"
+      },
+      {
+        "id": 46230893853,
+        "result": "PASS_CAPTURE_EXECUTION",
+        "tests": 13,
+        "artifact_id": 15297827605,
+        "semantic_limit": "world welcome dialog; research unverified"
       }
     ],
     "art_shape_iou_improvement": {
@@ -91,5 +99,13 @@
     ],
     "productive_rate": null,
     "note": "Do not estimate rate from one mixed snapshot. B context overhead triggers compact Runpack experiment."
-  }
+  },
+  "prompt_chars_after": {
+    "A": 1826,
+    "B": 1907,
+    "C": 1973,
+    "D": 1992,
+    "E": 1841
+  },
+  "post_migration_productivity_rate": null
 }
