@@ -1,13 +1,17 @@
 {
   "schema": 1,
-  "revision": 0,
+  "revision": 1,
   "role": "C",
   "branch": "qa-lab",
   "tasks": {
     "F0-DEVICE-001": {
       "role": "C",
-      "status": "READY",
-      "lease": null,
+      "status": "RUNNING",
+      "lease": {
+        "owner": "C",
+        "token": "C-20261129T080046Z-f0-qa-6",
+        "expires": "2026-11-29T08:10:46Z"
+      },
       "depends_on": [],
       "exclusive": [
         "physical-android"
