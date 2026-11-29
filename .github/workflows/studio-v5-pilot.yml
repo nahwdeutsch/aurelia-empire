@@ -1,4 +1,4 @@
-name: Studio V5 bounded qualification
+name: Studio V5 bounded qualification and UI candidates
 on:
   push:
     branches: [studio-v5]

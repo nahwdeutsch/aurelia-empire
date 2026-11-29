@@ -1,6 +1,6 @@
 import unittest
 from datetime import datetime, timezone, timedelta
-from studio.taskboard import validate,claim,finish,reconcile,metrics
+from studio.taskboard import validate,claim,finish,reconcile,metrics,resume
 NOW=datetime(2026,11,29,tzinfo=timezone.utc)
 def board():
     return {"schema":1,"revision":0,"tasks":{
@@ -42,6 +42,13 @@ class TaskBoard(unittest.TestCase):
     def test_blocker(self):
         b=claim(board(),"ART-1","E","t",NOW)
         with self.assertRaises(ValueError): finish(b,"ART-1","E","t",NOW,"BLOCKED",["log"])
+    def test_resume_requires_resolution(self):
+        b=claim(board(),"ART-1","E","t",NOW)
+        b=finish(b,"ART-1","E","t",NOW,"BLOCKED",["log"],"dependency")
+        with self.assertRaises(ValueError): resume(b,"ART-1","E",["log"],False)
+        with self.assertRaises(ValueError): resume(b,"ART-1","A",["resolved"],True)
+        b=resume(b,"ART-1","E",["resolved dependency"],True)
+        self.assertEqual(claim(b,"ART-1","E","new",NOW)["tasks"]["ART-1"]["status"],"RUNNING")
     def test_metrics(self):
         a={"run_id":"1","eligible":True,"outcome":"DELIVERED","evidence":["sha"],"product_visible":True}
         b={"run_id":"2","eligible":False,"outcome":"SKIPPED"}

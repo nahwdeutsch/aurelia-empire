@@ -86,3 +86,15 @@ def metrics(events):
             "productive_rate":len(productive)/len(eligible) if eligible else None,
             "visible_rate":len(visible)/len(productive) if productive else None,
             "blocked":sum(e.get("outcome")=="BLOCKED" for e in rows)}
+
+def resume(board, key, role, evidence, external_work_clear):
+    """Resume only a resolved waiting/blocked task, without stealing active work."""
+    validate(board)
+    out=copy.deepcopy(board);t=out["tasks"][key]
+    if t["role"]!=role or t["status"] not in {"WAITING","BLOCKED"} or t.get("lease"):
+        raise ValueError("not a resumable task")
+    if external_work_clear is not True or not evidence:
+        raise ValueError("verified resolution required")
+    t.update(status="READY", recovery=evidence, blocker=None)
+    out["revision"]+=1
+    return validate(out)
