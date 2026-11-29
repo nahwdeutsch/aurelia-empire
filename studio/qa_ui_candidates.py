@@ -7,7 +7,7 @@ PKG="com.aurelia.empire"
 ACT=PKG+"/com.unciv.app.AndroidLauncher"
 OUT=Path("studio-out/ui")
 OUT.mkdir(parents=True,exist_ok=True)
-report={"status":"FAIL","scope":"EMULATOR_UI_CANDIDATES_ONLY","fixture":{"language":"English","isFreshlyCreated":False,"androidHideSystemUi":False,"showTutorials":False,"enableEasterEggs":False,"musicVolume":0,"soundEffectsVolume":0},"captures":{},"notes":["Settings fixture is seeded on disposable debug emulator only. World map is random; not a fixed-seed golden.","Navigation uses upstream source-confirmed N/Q/F6 shortcuts. Screen semantics require independent visual review."]}
+report={"status":"FAIL","scope":"EMULATOR_UI_CANDIDATES_ONLY","fixture":{"language":"English","isFreshlyCreated":False,"androidHideSystemUi":False,"showTutorials":False,"enableEasterEggs":False,"musicVolume":0,"soundEffectsVolume":0},"captures":{},"notes":["Settings fixture is seeded on disposable debug emulator only. World map is random; not a fixed-seed golden.","Navigation uses touch targets measured from the exact 2400x1080 baseline menu/setup screenshots and the source-confirmed F6 research shortcut. Screen semantics require independent visual review."]}
 def run(*a,timeout=40,input=None):
     return subprocess.run(a,input=input,check=True,timeout=timeout,stdout=subprocess.PIPE,stderr=subprocess.STDOUT).stdout
 def adb(*a,timeout=40,input=None):return run("adb","-s",serial,*a,timeout=timeout,input=input)
@@ -25,6 +25,10 @@ def capture(name):
         report["captures"][name]={"width":im.width,"height":im.height,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
     return p
 def key(name):shell("input","keyevent",name)
+def tap(x,y):shell("input","tap",str(x),str(y))
+def exact_fixture_size(path):
+    with Image.open(path) as im:
+        if im.size!=(2400,1080):raise RuntimeError("touch fixture resolution changed")
 try:
     ready=[l.split()[0] for l in run("adb","devices").decode().splitlines()[1:] if len(l.split())>=2 and l.split()[1]=="device"]
     if len(ready)!=1 or not ready[0].startswith("emulator-"):raise RuntimeError("emulator-only")
@@ -39,17 +43,20 @@ try:
     adb("logcat","-c")
     if "Status: ok" not in shell("am","start","-W","-n",ACT,timeout=60):raise RuntimeError("launch failed")
     time.sleep(15)
-    menu=capture("main-menu-candidate")
-    key("KEYCODE_N");time.sleep(5)
-    new=capture("new-game-candidate")
+    menu=capture("main-menu-candidate");exact_fixture_size(menu)
+    # Exact baseline touch targets: run 46230368238, independently visually reviewed.
+    tap(935,540);time.sleep(8)
+    ime=shell("dumpsys","input_method")
+    if re.search(r"(?:mInputShown|mIsInputViewShown|mShowRequested)=true",ime):
+        key("KEYCODE_BACK");time.sleep(3)
+    new=capture("new-game-candidate");exact_fixture_size(new)
     report["menu_to_new_game"]=compare(menu,new,OUT/"menu-to-new-game-diff",.01)
-    if report["menu_to_new_game"]["changed_fraction"]<.03:raise RuntimeError("navigation did not visibly change screen")
-    key("KEYCODE_BACK");time.sleep(5)
-    capture("menu-return-candidate")
-    key("KEYCODE_Q");time.sleep(30)
-    world=capture("quickstart-world-candidate")
+    if report["menu_to_new_game"]["changed_fraction"]<.03:raise RuntimeError("new-game navigation did not visibly change screen")
+    # Green Start game button on actual setup screen, not a shortcut into a text field.
+    tap(2275,995);time.sleep(40)
+    world=capture("world-candidate");exact_fixture_size(world)
     report["new_game_to_world"]=compare(new,world,OUT/"new-game-to-world-diff",.01)
-    if report["new_game_to_world"]["changed_fraction"]<.03:raise RuntimeError("quickstart screen did not visibly change")
+    if report["new_game_to_world"]["changed_fraction"]<.03:raise RuntimeError("start-game screen did not visibly change")
     key("KEYCODE_F6");time.sleep(5)
     tech=capture("research-candidate")
     report["world_to_research"]=compare(world,tech,OUT/"world-to-research-diff",.01)
