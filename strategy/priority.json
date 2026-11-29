@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "milestone": "M1",
+  "deadline_utc": "2026-12-02T04:00:00Z",
+  "gate": "G1/G2",
+  "priority": "Finish current F1-OVERLAY-002 review; then unblock F0 and prioritize a real main menu redesign, not additional generic infrastructure.",
+  "observed_state_revision": 12,
+  "evidence": [
+    "PR #2 submitted",
+    "F0 device test pending"
+  ],
+  "scope": "One visual work package, reversible experimental branch until device gate",
+  "status": "INITIAL_DIRECTION",
+  "valid_until": "2026-11-29T06:00:00Z"
+}
