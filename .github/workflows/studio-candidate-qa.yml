@@ -1,0 +1,62 @@
+name: Studio candidate QA
+on:
+  push:
+    branches: [qa-lab]
+    paths: ['studio/qa_request.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: aurelia-f0
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/qa-lab'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Validate request and verifier
+        id: request
+        run: |
+          python3 -m pip install --disable-pip-version-check -r studio/requirements.txt
+          python3 -m unittest studio.test_qa_request -v
+          python3 studio/qa_request.py prepare studio/qa_request.json >> "$GITHUB_OUTPUT"
+      - name: Retrieve exact successful candidate artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.request.outputs.run_id }}
+          ARTIFACT_ID: ${{ steps.request.outputs.artifact_id }}
+        run: |
+          gh api "repos/nahwdeutsch/aurelia-empire/actions/runs/$RUN_ID" > /tmp/run.json
+          gh api "repos/nahwdeutsch/aurelia-empire/actions/artifacts/$ARTIFACT_ID" > /tmp/artifact.json
+          gh api "repos/nahwdeutsch/aurelia-empire/actions/artifacts/$ARTIFACT_ID/zip" > /tmp/candidate.zip
+          mkdir -p studio-out
+          python3 studio/qa_request.py verify studio/qa_request.json /tmp/run.json /tmp/artifact.json /tmp/candidate.zip candidate | tee studio-out/provenance.json
+      - name: Enable KVM on disposable runner
+        run: |
+          test -e /dev/kvm
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run exact candidate smoke and capture menu
+        uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          emulator-boot-timeout: 360
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash studio/run_candidate_smoke.sh
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: studio-candidate-qa
+          path: studio-out/
+          if-no-files-found: warn
+          retention-days: 7
