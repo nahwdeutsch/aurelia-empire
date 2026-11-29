@@ -1,0 +1,230 @@
+{
+  "passed": 56,
+  "total": 56,
+  "results": [
+    {
+      "id": "A01_independent",
+      "status": "PASS"
+    },
+    {
+      "id": "A02_canonical_B",
+      "status": "PASS"
+    },
+    {
+      "id": "A03_owner_pause",
+      "status": "PASS"
+    },
+    {
+      "id": "A04_own_lease_reconcile",
+      "status": "PASS"
+    },
+    {
+      "id": "A05_other_lease_independent",
+      "status": "PASS"
+    },
+    {
+      "id": "A06_expired_no_steal",
+      "status": "PASS"
+    },
+    {
+      "id": "A07_lane_lease_precedence",
+      "status": "PASS"
+    },
+    {
+      "id": "A08_done_no_task",
+      "status": "PASS"
+    },
+    {
+      "id": "A09_stale_priority",
+      "status": "PASS"
+    },
+    {
+      "id": "A10_future_priority",
+      "status": "PASS"
+    },
+    {
+      "id": "A11_missing_GitHub",
+      "status": "PASS"
+    },
+    {
+      "id": "A12_path_traversal",
+      "status": "PASS"
+    },
+    {
+      "id": "A13_wrong_role",
+      "status": "PASS"
+    },
+    {
+      "id": "A14_unknown_dependency",
+      "status": "PASS"
+    },
+    {
+      "id": "A15_cycle",
+      "status": "PASS"
+    },
+    {
+      "id": "A16_pending_dependency",
+      "status": "PASS"
+    },
+    {
+      "id": "A17_no_secret_token",
+      "status": "PASS"
+    },
+    {
+      "id": "A18_inconsistent_lease",
+      "status": "PASS"
+    },
+    {
+      "id": "A19_missing_done_evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "A20_invalid_lease",
+      "status": "PASS"
+    },
+    {
+      "id": "V01_missing_CI",
+      "status": "PASS"
+    },
+    {
+      "id": "V02_good_exact_evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "V03_stale_head",
+      "status": "PASS"
+    },
+    {
+      "id": "V04_wrong_repo",
+      "status": "PASS"
+    },
+    {
+      "id": "V05_stale_base",
+      "status": "PASS"
+    },
+    {
+      "id": "V06_PR_base",
+      "status": "PASS"
+    },
+    {
+      "id": "V07_wrong_workflow",
+      "status": "PASS"
+    },
+    {
+      "id": "V08_failed_CI",
+      "status": "PASS"
+    },
+    {
+      "id": "V09_pending_CI",
+      "status": "PASS"
+    },
+    {
+      "id": "V10_missing_step",
+      "status": "PASS"
+    },
+    {
+      "id": "V11_wrong_attempt",
+      "status": "PASS"
+    },
+    {
+      "id": "V12_wrong_artifact_head",
+      "status": "PASS"
+    },
+    {
+      "id": "V13_missing_digest",
+      "status": "PASS"
+    },
+    {
+      "id": "V14_duplicate_artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "V15_expired_artifact",
+      "status": "PASS"
+    },
+    {
+      "id": "V16_forged_product_acceptance",
+      "status": "PASS"
+    },
+    {
+      "id": "V17_pause_blocks_handoff",
+      "status": "PASS"
+    },
+    {
+      "id": "V18_wrong_run_repo",
+      "status": "PASS"
+    },
+    {
+      "id": "T01_actual_fixed_suite",
+      "status": "PASS"
+    },
+    {
+      "id": "T02_negative_fixture",
+      "status": "PASS"
+    },
+    {
+      "id": "T03_bad_contrast",
+      "status": "PASS"
+    },
+    {
+      "id": "T04_no_arbitrary_command",
+      "status": "PASS"
+    },
+    {
+      "id": "T05_fix_retest",
+      "status": "PASS"
+    },
+    {
+      "id": "T06_fake_pass_ignored",
+      "status": "PASS"
+    },
+    {
+      "id": "D01_github_outage",
+      "status": "PASS"
+    },
+    {
+      "id": "D02_n8n_outage",
+      "status": "PASS"
+    },
+    {
+      "id": "D03_failed_checks",
+      "status": "PASS"
+    },
+    {
+      "id": "D04_unknown_fail_closed",
+      "status": "PASS"
+    },
+    {
+      "id": "C01_prepare_not_persist",
+      "status": "PASS"
+    },
+    {
+      "id": "C02_stale_CAS",
+      "status": "PASS"
+    },
+    {
+      "id": "C03_production_write_denied",
+      "status": "PASS"
+    },
+    {
+      "id": "C04_wrong_token",
+      "status": "PASS"
+    },
+    {
+      "id": "C05_expired_lease",
+      "status": "PASS"
+    },
+    {
+      "id": "C06_resume_failed",
+      "status": "PASS"
+    },
+    {
+      "id": "C07_no_fake_evidence",
+      "status": "PASS"
+    },
+    {
+      "id": "C08_oversized_lease",
+      "status": "PASS"
+    }
+  ]
+}

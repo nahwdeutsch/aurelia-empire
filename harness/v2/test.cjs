@@ -1,0 +1,1 @@
+const {makeEngine}=require('./engine.js');const {fixtures,testEngine}=require('./fixtures.js');const r=testEngine(makeEngine(),fixtures());console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;
