@@ -25,3 +25,7 @@ jobs:
         run: node harness/v2/test.cjs
       - name: Frozen stage4 contract tests
         run: node --test harness/stage4/batch.test.cjs
+      - name: Verify generated candidate export
+        run: node harness/stage4/build-candidate.cjs --check
+      - name: Execute actual candidate Code nodes with fixtures
+        run: node --test harness/stage4/workflow.test.cjs
