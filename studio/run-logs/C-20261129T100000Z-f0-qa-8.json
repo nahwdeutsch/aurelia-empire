@@ -1,0 +1,13 @@
+{
+  "run_id": "C-20261129T100000Z-f0-qa-8",
+  "role": "C",
+  "task_id": "F0-DEVICE-001",
+  "eligible": true,
+  "outcome": "WAITING",
+  "product_visible": false,
+  "evidence": [
+    "Desktop Commander Android endpoint online; Termux shell confirmed; adb devices authorized_count=0; battery and package queries returned no devices/emulators found; process completed. No installation or device mutation.",
+    "Verified claim 546121821da42287098d3db4c794df916d192e68"
+  ],
+  "blocker": "ADB_NO_AUTHORIZED_DEVICE"
+}
