@@ -2,14 +2,33 @@
   "schema": 1,
   "milestone": "M1",
   "deadline_utc": "2026-12-02T04:00:00Z",
-  "gate": "G1/G2",
-  "priority": "Finish current F1-OVERLAY-002 review; then unblock F0 and prioritize a real main menu redesign, not additional generic infrastructure.",
-  "observed_state_revision": 12,
-  "evidence": [
-    "PR #2 submitted",
-    "F0 device test pending"
+  "observed_state_revision": 14,
+  "base_sha": "6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+  "gate": "G2",
+  "priority": "Next package F2-MENU-001: actual main-menu redesign on isolated experimental branch; no further generic F1 refactoring. C rechecks F0 device eligibility independently at its next eligible run; no visual merge until runtime gate.",
+  "scope": "A identifies pinned upstream menu screen and exact overlay paths; B implements small original AURELIA branding, restrained navy/slate/gold/ivory palette, Play/Continue/Settings hierarchy preserving existing callbacks and localization; E prepares compatible menu assets only if needed. No economy or HUD changes in this package.",
+  "acceptance": [
+    "Actual upstream Kotlin screen modified through reproducible overlay wired into CI",
+    "Existing actions and localization preserved; landscape layout checked where possible",
+    "Exact PR-head APK and CI evidence; actual game-only screenshot when C can safely test",
+    "No main merge until C confirms runtime gate; mockups are not acceptance evidence"
   ],
-  "scope": "One visual work package, reversible experimental branch until device gate",
-  "status": "INITIAL_DIRECTION",
-  "valid_until": "2026-11-29T06:00:00Z"
+  "evidence": [
+    "PR #2 merged 6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+    "Post-merge CI 46222972637 success",
+    "PR #2 changes only overlay and tests; 0/2 accepted packages visibly improve game",
+    "F0 battery 83%, ADB connected, foreground/lock safety unconfirmed per revision 14",
+    "art-lab has no candidate assets"
+  ],
+  "scorecard": {
+    "G1": "PARTIAL_BUILD_VERIFIED_INSTALL_PENDING",
+    "G2": "NOT_STARTED",
+    "G3": "NOT_STARTED",
+    "G4": "NOT_STARTED",
+    "G5": "BLOCKED_DEVICE_ELIGIBILITY"
+  },
+  "status": "ACTION_REQUIRED",
+  "valid_until": "2026-11-29T06:00:00Z",
+  "next_measurement": "2026-11-29T05:10:00Z",
+  "schedule_decision": "Keep current slots; CI completed before review; no evidence of scheduling bottleneck."
 }
