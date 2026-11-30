@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 21,
+  "revision": 22,
   "cycle": 3,
   "phase": "F2_EXPERIMENTAL",
   "next_role": "B",
@@ -10,11 +10,7 @@
   "upstream_sha": "4a3cae2f424e88216adcb3521f16ec38418d3bef",
   "build_run_id": null,
   "artifact_id": null,
-  "lease": {
-    "owner": "B",
-    "token": "B-dispatch-135-20261130T2042Z",
-    "expires": "2026-11-30T20:57:16Z"
-  },
+  "lease": null,
   "pr": null,
   "checks": {
     "build": "PENDING",
