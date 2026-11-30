@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 3,
+  "revision": 4,
   "role": "D",
   "branch": "product-direction",
   "tasks": {
@@ -25,12 +25,8 @@
     },
     "M1-CANARY-20261130-0210": {
       "role": "D",
-      "status": "RUNNING",
-      "lease": {
-        "owner": "D",
-        "token": "D-be648fe8-5590-832c-ad45-e71d584367f0",
-        "expires_utc": "2026-11-30T02:19:00Z"
-      },
+      "status": "DONE",
+      "lease": null,
       "depends_on": [
         "M1-SCORECARD-001"
       ],
@@ -41,7 +37,17 @@
         "separate operational recovery from product and harness",
         "no canonical changes"
       ],
-      "evidence": []
+      "evidence": [
+        "studio/run-logs/be648fe8-5590-832c-ad45-e71d584367f0.json",
+        "studio/METRICS.json",
+        "orchestration@d6c96ddd0886de92e26a5f249a484eae4c3c794e revision 18 READY_FOR_BUILD lease null",
+        "B run f2e41501-7d70-8329-ab7f-6866a41d4c69 matches reconciliation commit",
+        "A run 664fc53b-8730-832b-8e8d-c0aed2d8dda1 incomplete",
+        "n8n B execution 88 2026-11-29T10:21:39.133Z before update; A 98 success 2026-11-29T23:22:50.825Z not matched to latest A run",
+        "open PRs empty; engineer/f2-menu-001 ref 404; main unchanged 6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+        "art-lab@f627994570b69d221d00899a81f3bab361381b54 expired E lease",
+        "qa-lab@0fc5c25604d88184bf152841bd1f3b45ded128b0 ADB_NO_AUTHORIZED_DEVICE"
+      ]
     }
   }
 }

@@ -179,5 +179,54 @@
     },
     "review_after": "2026-11-29T10:10:00Z",
     "risk": "HIGH: repeated pre-claim stops; no new product build; physical gate unresolved"
+  },
+  "canary_latest": {
+    "observed_at": "2026-11-30T02:10:00Z",
+    "canonical_revision": 18,
+    "canonical_sha": "d6c96ddd0886de92e26a5f249a484eae4c3c794e",
+    "observations": [
+      {
+        "role": "B",
+        "run_id": "f2e41501-7d70-8329-ab7f-6866a41d4c69",
+        "duration_seconds": 31.831,
+        "eligible": true,
+        "outcome": "OPERATIONAL_RECOVERY",
+        "product_visible": false,
+        "harness_used": false,
+        "commit": "d6c96ddd0886de92e26a5f249a484eae4c3c794e",
+        "tests": null
+      },
+      {
+        "role": "A",
+        "run_id": "664fc53b-8730-832b-8e8d-c0aed2d8dda1",
+        "duration_seconds": 29.948311,
+        "eligible": null,
+        "outcome": "INCOMPLETE",
+        "product_visible": false,
+        "harness_used": false,
+        "tests": null
+      }
+    ],
+    "coverage": "latest A/B only; longitudinal eligible denominator unknown",
+    "verified_B_harness_runs_after_update": 0,
+    "eligible_productivity_rate": null,
+    "improvement_rate": null,
+    "scorecard": {
+      "G1": "PARTIAL",
+      "G2": "NO_BUILD",
+      "G3": "SPEC_ONLY",
+      "G4": "CANDIDATE_ONLY",
+      "G5": "UNVERIFIED"
+    },
+    "next_action": "B lease reconciliation complete; B should claim existing menu package and produce code checkpoint; no harness expansion; E reconciliation remains separate.",
+    "evidence": [
+      "orchestration@d6c96ddd0886de92e26a5f249a484eae4c3c794e revision 18 READY_FOR_BUILD lease null",
+      "B run f2e41501-7d70-8329-ab7f-6866a41d4c69 matches reconciliation commit",
+      "A run 664fc53b-8730-832b-8e8d-c0aed2d8dda1 incomplete",
+      "n8n B execution 88 2026-11-29T10:21:39.133Z before update; A 98 success 2026-11-29T23:22:50.825Z not matched to latest A run",
+      "open PRs empty; engineer/f2-menu-001 ref 404; main unchanged 6f86154cfb2709693a7455bccc4b7acd54eff4ea",
+      "art-lab@f627994570b69d221d00899a81f3bab361381b54 expired E lease",
+      "qa-lab@0fc5c25604d88184bf152841bd1f3b45ded128b0 ADB_NO_AUTHORIZED_DEVICE"
+    ]
   }
 }
